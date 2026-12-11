@@ -17,32 +17,30 @@ none
 - incitaciones-b2w.6 — kaya publication: generated dossier in docs + link check (status: open; priority: 1; age: 16d; blocked by: incitaciones-b2w.5)
 - incitaciones-b2w.7 — kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement (status: open; priority: 1; age: 16d; blocked by: incitaciones-b2w.6)
 - incitaciones-cel — epic: EGRP skill changes — rule-of-5-universal and issue-review close their gaming incentives (status: open; priority: 1; age: 0d)
-- incitaciones-cel.10 — HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2) (status: open; priority: 1; age: 0d; blocked by: incitaciones-cel.8)
-- incitaciones-cel.8 — typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2) (status: in_progress; priority: 1; age: 0d)
+- incitaciones-cel.10 — HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2) (status: open; priority: 1; age: 0d)
 - incitaciones-i67 — docs: apply README front-door standard v0.4 (§5.1) (status: open; priority: 1; age: 25d)
 - incitaciones-m1l — Restore npm publication for tagged v0.14.3 (status: open; priority: 1; age: 43d)
 - incitaciones-1r7 — Decide install-layer policy: router member skills ship standalone next to their router (status: open; priority: 2; age: 87d)
 - incitaciones-22y — Fix lefthook check-links false positives (59 broken-link reports in research-*.md) (status: open; priority: 2; age: 102d)
 - incitaciones-2w4 — Measure paired next/renew savings with deduplicated replay cases (status: open; priority: 2; age: 43d)
 - incitaciones-96j — renew skill (session/references/renew) missing remediation-routing craft pattern (status: open; priority: 2; age: 0d)
-(11 more omitted)
+- incitaciones-ajp — Monitor router trigger behavior in live sessions; tune descriptions on evidence (status: open; priority: 2; age: 87d)
+(10 more omitted)
 
 ## Blocked / waiting
 
 - incitaciones-b2w.5 — kaya record gates: hooks, CI parity, record-lag (status: open; priority: 1; age: 16d; blocked by: incitaciones-b2w.1)
 - incitaciones-b2w.6 — kaya publication: generated dossier in docs + link check (status: open; priority: 1; age: 16d; blocked by: incitaciones-b2w.5)
 - incitaciones-b2w.7 — kaya SSOT cutover: versions.ddl.toml pin + duplicate-doc retirement (status: open; priority: 1; age: 16d; blocked by: incitaciones-b2w.6)
-- incitaciones-cel.10 — HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2) (status: open; priority: 1; age: 0d; blocked by: incitaciones-cel.8)
-- incitaciones-cel.7 — content: sanitised generic EGRP research write-up (no private repo data) (status: open; priority: 2; age: 0d; blocked by: incitaciones-cel.8)
 
 ## Next / ready
 
 - incitaciones-b2w — Adopt kaya: research record as the single source of truth (status: open; priority: 1; age: 16d)
 - incitaciones-b2w.1 — Bootstrap kaya record: inventory, seed, capture recipe, kaya check green locally (status: open; priority: 1; age: 16d)
 - incitaciones-cel — epic: EGRP skill changes — rule-of-5-universal and issue-review close their gaming incentives (status: open; priority: 1; age: 0d)
+- incitaciones-cel.10 — HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2) (status: open; priority: 1; age: 0d)
 - incitaciones-i67 — docs: apply README front-door standard v0.4 (§5.1) (status: open; priority: 1; age: 25d)
-- incitaciones-m1l — Restore npm publication for tagged v0.14.3 (status: open; priority: 1; age: 43d)
-(14 more omitted)
+(16 more omitted)
 
 ## Parked
 
@@ -54,11 +52,11 @@ none
 
 ## Recent
 
+- 8eb149caea440fc26244638f51ec706a9fdd0c47 feat(review): severity audit question, 20% MEDIUM/LOW sample, DEGRADED marking (EGRP G3 slice 2) (incitaciones-cel.8) (2026-12-11T16:54:58Z)
+- 2ccdec1c95dff552ffe2cc08072ab27476c4e1c4 beads: claim incitaciones-cel.8 (typesafe slice 2) (2026-12-11T16:54:04Z)
 - f7cd76721a3a73b496a23062fe778c0091cd0388 beads: close incitaciones-cel.6 with evidence; export + brief renders (2026-12-11T16:53:47Z)
 - de4c44115730e68a2fc25078c7d9572c79e71503 feat(review): kind-keyed TypeSafe questions, whitespace-normalised Stage A (EGRP G9 slice 1) (incitaciones-cel.6) (2026-12-11T16:53:35Z)
 - ff21f16e58cfe983979fc1ba90e7d9a02a87413c beads: claim incitaciones-cel.6 (typesafe slice 1) (2026-12-11T16:52:37Z)
-- 2d29a93341d27021dd66cf53ccaac225ee398b7d beads: close EGRP wave B (cel.5, cel.9) with evidence; export + brief renders (2026-12-11T16:52:14Z)
-- 3f783532a05cf344663821fddc858cec6254302b feat(review,issues): closed five-item escalation list replaces open-ended ESCALATE/NEEDS_HUMAN (EGRP G7) (incitaciones-cel.9) (2026-12-11T16:51:50Z)
 (195 more omitted)
 
 ## Health + confidence
@@ -70,12 +68,12 @@ Health: **amber** — basis: signals — owner: none — reason: orphan_commits:
 
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
-| beads | present | 2026-12-11T16:53:52Z | fresh | none |
-| git | present | 2026-12-11T16:53:47Z | fresh | none |
+| beads | present | 2026-12-11T16:55:02Z | fresh | none |
+| git | present | 2026-12-11T16:54:58Z | fresh | none |
 | openspec | present | none | unknown | none |
 | whisper | present | 2026-12-11T16:36:25Z | fresh | none |
 | curation | present | 2026-11-18T21:12:08Z | stale | none |
 
 Curation: updated_at 2026-11-18T21:12:08Z; confirmed_at none.
 
-Freshness: generated_at 2026-12-11T16:54:04Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-11T16:55:02Z; per-source observed_at and staleness are listed above.

@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:54:04.630723701Z",
+    "generated_at": "2026-12-11T16:55:02.663782118Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:53:52Z",
+        "observed_at": "2026-12-11T16:55:02Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:53:47Z",
+        "observed_at": "2026-12-11T16:54:58Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -132,18 +132,6 @@
         "title": "HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2)",
         "status": "open",
         "priority": 1,
-        "blocked_by": [
-          "incitaciones-cel.8"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-cel.8",
-        "title": "typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2)",
-        "status": "in_progress",
-        "priority": 1,
         "blocked_by": [],
         "age_days": 0,
         "reason": null,
@@ -208,6 +196,16 @@
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-ajp",
+        "title": "Monitor router trigger behavior in live sessions; tune descriptions on evidence",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 87,
+        "reason": null,
+        "confirmed_at": null
       }
     ],
     "blocked": [
@@ -246,30 +244,6 @@
         "age_days": 16,
         "reason": null,
         "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-cel.10",
-        "title": "HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [
-          "incitaciones-cel.8"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-cel.7",
-        "title": "content: sanitised generic EGRP research write-up (no private repo data)",
-        "status": "open",
-        "priority": 2,
-        "blocked_by": [
-          "incitaciones-cel.8"
-        ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
       }
     ],
     "next": [
@@ -304,6 +278,16 @@
         "confirmed_at": null
       },
       {
+        "id": "incitaciones-cel.10",
+        "title": "HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2)",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
         "id": "incitaciones-i67",
         "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
@@ -312,21 +296,23 @@
         "age_days": 25,
         "reason": null,
         "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-m1l",
-        "title": "Restore npm publication for tagged v0.14.3",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 43,
-        "reason": null,
-        "confirmed_at": null
       }
     ],
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "8eb149caea440fc26244638f51ec706a9fdd0c47",
+        "committed_at": "2026-12-11T16:54:58Z",
+        "subject": "feat(review): severity audit question, 20% MEDIUM/LOW sample, DEGRADED marking (EGRP G3 slice 2) (incitaciones-cel.8)",
+        "outcome": null
+      },
+      {
+        "sha": "2ccdec1c95dff552ffe2cc08072ab27476c4e1c4",
+        "committed_at": "2026-12-11T16:54:04Z",
+        "subject": "beads: claim incitaciones-cel.8 (typesafe slice 2)",
+        "outcome": null
+      },
       {
         "sha": "f7cd76721a3a73b496a23062fe778c0091cd0388",
         "committed_at": "2026-12-11T16:53:47Z",
@@ -343,18 +329,6 @@
         "sha": "ff21f16e58cfe983979fc1ba90e7d9a02a87413c",
         "committed_at": "2026-12-11T16:52:37Z",
         "subject": "beads: claim incitaciones-cel.6 (typesafe slice 1)",
-        "outcome": null
-      },
-      {
-        "sha": "2d29a93341d27021dd66cf53ccaac225ee398b7d",
-        "committed_at": "2026-12-11T16:52:14Z",
-        "subject": "beads: close EGRP wave B (cel.5, cel.9) with evidence; export + brief renders",
-        "outcome": null
-      },
-      {
-        "sha": "3f783532a05cf344663821fddc858cec6254302b",
-        "committed_at": "2026-12-11T16:51:50Z",
-        "subject": "feat(review,issues): closed five-item escalation list replaces open-ended ESCALATE/NEEDS_HUMAN (EGRP G7) (incitaciones-cel.9)",
         "outcome": null
       }
     ],
@@ -373,13 +347,13 @@
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "in_flight": 11,
-        "next": 14,
+        "in_flight": 10,
+        "next": 16,
         "recent": 195
       }
     },
-    "head_sha": "f7cd76721a3a73b496a23062fe778c0091cd0388",
-    "source_hash": "592c3a49981b9e1f0a8c01fb7f9293bc009212e64fd3c18f0e9168961febdab8",
+    "head_sha": "8eb149caea440fc26244638f51ec706a9fdd0c47",
+    "source_hash": "91c3c9abb59fe3d39195db6001dd9219bf000d94481c9b35c74e3860437ab8b0",
     "warnings": []
   },
   "warnings": [],
