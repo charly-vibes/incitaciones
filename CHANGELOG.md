@@ -9,6 +9,10 @@
 - All passes 0–5 always run; convergence only gates a 2nd iteration (max 2) and never skips passes — Pass 5 (executability) is never skipped for AFK tickets. The final report now shows all six passes ran.
 - Pass 0 non-disclosure now scores as badly as the worst honest value (EGRP G5): missing `base_commit` → `[PRE-003] HIGH` (same as STALE-TOUCHED), missing estimate → `[PRE-005] HIGH` (same as OVERSIZED, and Check 4 now reads `metadata.estimate_minutes` as well as the top-level key). The `bd update <id> --estimate 90` batch fix is replaced by derive-from-complexity-tag-plus-actuals or split. Pass 0 halts everything only when issues cannot be collected; per-ticket failures quarantine that ticket only. Source prompt mirrored.
 
+### Changed - EGRP G2: review examples teach evidenced findings (incitaciones-cel.4)
+
+- The rule-of-5-universal domain examples no longer model severity inflation or unevidenced "potential" claims: the empty-list EDGE false positive is replaced by the real `age > 18` boundary finding (quote + concrete input + honest MEDIUM with the spec-ambiguity stated), and both CORRECTNESS examples now carry verbatim quotes plus falsifiable failing inputs.
+
 ## [0.15.0] - 2026-11-24
 
 ### 2026-11-24
