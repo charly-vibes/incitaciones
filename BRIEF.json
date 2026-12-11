@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:49:13.269457092Z",
+    "generated_at": "2026-12-11T16:52:13.916237749Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:49:13Z",
+        "observed_at": "2026-12-11T16:52:03Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:49:01Z",
+        "observed_at": "2026-12-11T16:51:50Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -133,21 +133,9 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.5",
           "incitaciones-cel.6",
-          "incitaciones-cel.8",
-          "incitaciones-cel.9"
+          "incitaciones-cel.8"
         ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-cel.5",
-        "title": "review templates: per-finding evidence level, kind, confidence, reviewer_model; closed escalation list (EGRP G2/G7/G9)",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [],
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
@@ -157,9 +145,7 @@
         "title": "typesafe-verification: typed questions by finding kind + whitespace-normalised Stage A (EGRP G9) (slice 1)",
         "status": "open",
         "priority": 1,
-        "blocked_by": [
-          "incitaciones-cel.5"
-        ],
+        "blocked_by": [],
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
@@ -170,7 +156,6 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.5",
           "incitaciones-cel.6"
         ],
         "age_days": 0,
@@ -214,6 +199,16 @@
         "priority": 2,
         "blocked_by": [],
         "age_days": 102,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-2w4",
+        "title": "Measure paired next/renew savings with deduplicated replay cases",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 43,
         "reason": null,
         "confirmed_at": null
       }
@@ -261,22 +256,20 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.5",
           "incitaciones-cel.6",
-          "incitaciones-cel.8",
-          "incitaciones-cel.9"
+          "incitaciones-cel.8"
         ],
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
       },
       {
-        "id": "incitaciones-cel.6",
-        "title": "typesafe-verification: typed questions by finding kind + whitespace-normalised Stage A (EGRP G9) (slice 1)",
+        "id": "incitaciones-cel.8",
+        "title": "typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2)",
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.5"
+          "incitaciones-cel.6"
         ],
         "age_days": 0,
         "reason": null,
@@ -315,6 +308,16 @@
         "confirmed_at": null
       },
       {
+        "id": "incitaciones-cel.6",
+        "title": "typesafe-verification: typed questions by finding kind + whitespace-normalised Stage A (EGRP G9) (slice 1)",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
         "id": "incitaciones-i67",
         "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
@@ -323,21 +326,29 @@
         "age_days": 25,
         "reason": null,
         "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-m1l",
-        "title": "Restore npm publication for tagged v0.14.3",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 43,
-        "reason": null,
-        "confirmed_at": null
       }
     ],
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "3f783532a05cf344663821fddc858cec6254302b",
+        "committed_at": "2026-12-11T16:51:50Z",
+        "subject": "feat(review,issues): closed five-item escalation list replaces open-ended ESCALATE/NEEDS_HUMAN (EGRP G7) (incitaciones-cel.9)",
+        "outcome": null
+      },
+      {
+        "sha": "828c18d8452dd04f626632dc822c6cfd3f90d3af",
+        "committed_at": "2026-12-11T16:51:46Z",
+        "subject": "feat(review): structured finding record with evidence level, kind, confidence, reviewer_model (EGRP G2/G9) (incitaciones-cel.5)",
+        "outcome": null
+      },
+      {
+        "sha": "e6ff96c05a5b84e3165850c07a08a812437b944e",
+        "committed_at": "2026-12-11T16:49:13Z",
+        "subject": "beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders",
+        "outcome": null
+      },
       {
         "sha": "a6170253e7c9615479c138168272ed3771efa7e2",
         "committed_at": "2026-12-11T16:49:01Z",
@@ -349,24 +360,6 @@
         "committed_at": "2026-12-11T16:48:39Z",
         "subject": "feat(issues): passes always run; non-disclosure scores worst honest value (EGRP G1/G5) (incitaciones-cel.2, incitaciones-cel.3)",
         "outcome": null
-      },
-      {
-        "sha": "47349dbbe92efdec12d4480cb1f94d327ac5d01b",
-        "committed_at": "2026-12-11T16:48:25Z",
-        "subject": "feat(review): all five stages always run; convergence gates iteration only (EGRP G1) (incitaciones-cel.1)",
-        "outcome": null
-      },
-      {
-        "sha": "29173ac30d1f17ac615d193df103491d486b0c67",
-        "committed_at": "2026-12-11T16:44:37Z",
-        "subject": "beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)",
-        "outcome": null
-      },
-      {
-        "sha": "f42979299251211cc6824a9c7e0fd6ca40f5d18a",
-        "committed_at": "2026-12-11T16:28:09Z",
-        "subject": "chore(wai): close session state - sad gate landing + housekeeping handoff",
-        "outcome": null
       }
     ],
     "health": {
@@ -375,23 +368,23 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "6 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
+          "reason": "7 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e6ff96c05a5b84e3165850c07a08a812437b944e (beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 6 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
+      "reason": "orphan_commits: 7 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e6ff96c05a5b84e3165850c07a08a812437b944e (beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "blocked": 2,
-        "in_flight": 14,
-        "next": 14,
+        "blocked": 1,
+        "in_flight": 12,
+        "next": 15,
         "recent": 195
       }
     },
-    "head_sha": "a6170253e7c9615479c138168272ed3771efa7e2",
-    "source_hash": "e9b458ac66cec42bcf112128fd44de5f64fd73e7e45123264fcac24975512d70",
+    "head_sha": "3f783532a05cf344663821fddc858cec6254302b",
+    "source_hash": "aab2759cdb21c7ba0b529139ed96b07b6199fbb0b78114c3fcd73018a92ddd7c",
     "warnings": []
   },
   "warnings": [],
