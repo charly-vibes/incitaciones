@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:52:37.553251818Z",
+    "generated_at": "2026-12-11T16:53:47.638128376Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:52:30Z",
+        "observed_at": "2026-12-11T16:53:40Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:52:14Z",
+        "observed_at": "2026-12-11T16:53:35Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -133,19 +133,8 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.6",
           "incitaciones-cel.8"
         ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-cel.6",
-        "title": "typesafe-verification: typed questions by finding kind + whitespace-normalised Stage A (EGRP G9) (slice 1)",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [],
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
@@ -155,9 +144,7 @@
         "title": "typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2)",
         "status": "open",
         "priority": 1,
-        "blocked_by": [
-          "incitaciones-cel.6"
-        ],
+        "blocked_by": [],
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
@@ -211,6 +198,16 @@
         "age_days": 43,
         "reason": null,
         "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-96j",
+        "title": "renew skill (session/references/renew) missing remediation-routing craft pattern",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
       }
     ],
     "blocked": [
@@ -256,7 +253,6 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.6",
           "incitaciones-cel.8"
         ],
         "age_days": 0,
@@ -264,12 +260,12 @@
         "confirmed_at": null
       },
       {
-        "id": "incitaciones-cel.8",
-        "title": "typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2)",
+        "id": "incitaciones-cel.7",
+        "title": "content: sanitised generic EGRP research write-up (no private repo data)",
         "status": "open",
-        "priority": 1,
+        "priority": 2,
         "blocked_by": [
-          "incitaciones-cel.6"
+          "incitaciones-cel.8"
         ],
         "age_days": 0,
         "reason": null,
@@ -308,6 +304,16 @@
         "confirmed_at": null
       },
       {
+        "id": "incitaciones-cel.8",
+        "title": "typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2)",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 0,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
         "id": "incitaciones-i67",
         "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
@@ -316,21 +322,23 @@
         "age_days": 25,
         "reason": null,
         "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-m1l",
-        "title": "Restore npm publication for tagged v0.14.3",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 43,
-        "reason": null,
-        "confirmed_at": null
       }
     ],
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "de4c44115730e68a2fc25078c7d9572c79e71503",
+        "committed_at": "2026-12-11T16:53:35Z",
+        "subject": "feat(review): kind-keyed TypeSafe questions, whitespace-normalised Stage A (EGRP G9 slice 1) (incitaciones-cel.6)",
+        "outcome": null
+      },
+      {
+        "sha": "ff21f16e58cfe983979fc1ba90e7d9a02a87413c",
+        "committed_at": "2026-12-11T16:52:37Z",
+        "subject": "beads: claim incitaciones-cel.6 (typesafe slice 1)",
+        "outcome": null
+      },
       {
         "sha": "2d29a93341d27021dd66cf53ccaac225ee398b7d",
         "committed_at": "2026-12-11T16:52:14Z",
@@ -347,18 +355,6 @@
         "sha": "828c18d8452dd04f626632dc822c6cfd3f90d3af",
         "committed_at": "2026-12-11T16:51:46Z",
         "subject": "feat(review): structured finding record with evidence level, kind, confidence, reviewer_model (EGRP G2/G9) (incitaciones-cel.5)",
-        "outcome": null
-      },
-      {
-        "sha": "e6ff96c05a5b84e3165850c07a08a812437b944e",
-        "committed_at": "2026-12-11T16:49:13Z",
-        "subject": "beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders",
-        "outcome": null
-      },
-      {
-        "sha": "a6170253e7c9615479c138168272ed3771efa7e2",
-        "committed_at": "2026-12-11T16:49:01Z",
-        "subject": "feat(review): examples carry quoted evidence and honest severity (incitaciones-cel.4)",
         "outcome": null
       }
     ],
@@ -377,14 +373,13 @@
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "blocked": 1,
-        "in_flight": 12,
-        "next": 14,
+        "in_flight": 11,
+        "next": 15,
         "recent": 195
       }
     },
-    "head_sha": "2d29a93341d27021dd66cf53ccaac225ee398b7d",
-    "source_hash": "2e40d0d2ec84311cf5f506161a9cd2015a1a5901b200569c173296587ae963c3",
+    "head_sha": "de4c44115730e68a2fc25078c7d9572c79e71503",
+    "source_hash": "25dd3a42f20a5c0fa1abc72db13d4aa39d23f5f1d77009515a8f10317314f4dc",
     "warnings": []
   },
   "warnings": [],
