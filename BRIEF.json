@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:44:37.503309476Z",
+    "generated_at": "2026-12-11T16:49:13.269457092Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:44:26Z",
+        "observed_at": "2026-12-11T16:49:13Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:28:09Z",
+        "observed_at": "2026-12-11T16:49:01Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -128,50 +128,16 @@
         "confirmed_at": null
       },
       {
-        "id": "incitaciones-cel.1",
-        "title": "rule-of-5-universal: every lens runs; convergence only gates a 2nd iteration (EGRP G1)",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "incitaciones-cel.10",
         "title": "HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2)",
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.1",
-          "incitaciones-cel.2",
-          "incitaciones-cel.3",
-          "incitaciones-cel.4",
           "incitaciones-cel.5",
           "incitaciones-cel.6",
           "incitaciones-cel.8",
           "incitaciones-cel.9"
         ],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-cel.2",
-        "title": "issue-review: all passes 0–5 always run; Pass 5 never skipped for AFK tickets (EGRP G1)",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
-        "id": "incitaciones-cel.3",
-        "title": "issue-review pass 0: non-disclosure scores ≥ worst honest value; drop the `--estimate 90` batch fix (EGRP G5)",
-        "status": "in_progress",
-        "priority": 1,
-        "blocked_by": [],
         "age_days": 0,
         "reason": null,
         "confirmed_at": null
@@ -220,6 +186,36 @@
         "age_days": 25,
         "reason": null,
         "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-m1l",
+        "title": "Restore npm publication for tagged v0.14.3",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 43,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-1r7",
+        "title": "Decide install-layer policy: router member skills ship standalone next to their router",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 87,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-22y",
+        "title": "Fix lefthook check-links false positives (59 broken-link reports in research-*.md)",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 102,
+        "reason": null,
+        "confirmed_at": null
       }
     ],
     "blocked": [
@@ -265,10 +261,6 @@
         "status": "open",
         "priority": 1,
         "blocked_by": [
-          "incitaciones-cel.1",
-          "incitaciones-cel.2",
-          "incitaciones-cel.3",
-          "incitaciones-cel.4",
           "incitaciones-cel.5",
           "incitaciones-cel.6",
           "incitaciones-cel.8",
@@ -347,33 +339,33 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "a6170253e7c9615479c138168272ed3771efa7e2",
+        "committed_at": "2026-12-11T16:49:01Z",
+        "subject": "feat(review): examples carry quoted evidence and honest severity (incitaciones-cel.4)",
+        "outcome": null
+      },
+      {
+        "sha": "c43164f3d77798e2f491011fec46a5249d5c9cc0",
+        "committed_at": "2026-12-11T16:48:39Z",
+        "subject": "feat(issues): passes always run; non-disclosure scores worst honest value (EGRP G1/G5) (incitaciones-cel.2, incitaciones-cel.3)",
+        "outcome": null
+      },
+      {
+        "sha": "47349dbbe92efdec12d4480cb1f94d327ac5d01b",
+        "committed_at": "2026-12-11T16:48:25Z",
+        "subject": "feat(review): all five stages always run; convergence gates iteration only (EGRP G1) (incitaciones-cel.1)",
+        "outcome": null
+      },
+      {
+        "sha": "29173ac30d1f17ac615d193df103491d486b0c67",
+        "committed_at": "2026-12-11T16:44:37Z",
+        "subject": "beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)",
+        "outcome": null
+      },
+      {
         "sha": "f42979299251211cc6824a9c7e0fd6ca40f5d18a",
         "committed_at": "2026-12-11T16:28:09Z",
         "subject": "chore(wai): close session state - sad gate landing + housekeeping handoff",
-        "outcome": null
-      },
-      {
-        "sha": "e22b92927269ac384b30d345e31589085a2a93f9",
-        "committed_at": "2026-12-11T16:27:45Z",
-        "subject": "beads: file craft-patterns red tickets (renew marker, close budget) found by just ci",
-        "outcome": null
-      },
-      {
-        "sha": "d1045446b9931f942ba1b0269e752f23aecd5689",
-        "committed_at": "2026-12-11T16:26:25Z",
-        "subject": "beads: EGRP ticket set + kaya epic export; refresh brief renders",
-        "outcome": null
-      },
-      {
-        "sha": "e8991a1f738493c74a957e8b7c2a54a25e16bf0a",
-        "committed_at": "2026-12-11T16:26:16Z",
-        "subject": "chore(tools): commit ddl/wai toolchain upgrade config churn",
-        "outcome": null
-      },
-      {
-        "sha": "45572c1274c3c97fa079c70a26a93b9ab1540c87",
-        "committed_at": "2026-12-11T16:24:48Z",
-        "subject": "fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate",
         "outcome": null
       }
     ],
@@ -383,23 +375,23 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "5 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
+          "reason": "6 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 5 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
+      "reason": "orphan_commits: 6 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
         "blocked": 2,
-        "in_flight": 18,
+        "in_flight": 14,
         "next": 14,
         "recent": 195
       }
     },
-    "head_sha": "f42979299251211cc6824a9c7e0fd6ca40f5d18a",
-    "source_hash": "159b004c23e50cdf164e058e10d9499d185adbdb750ad3517f620b8729734b34",
+    "head_sha": "a6170253e7c9615479c138168272ed3771efa7e2",
+    "source_hash": "e9b458ac66cec42bcf112128fd44de5f64fd73e7e45123264fcac24975512d70",
     "warnings": []
   },
   "warnings": [],
