@@ -21,7 +21,11 @@ Shape Quality: GOOD - Simple function, clear structure
 STAGE 2: CORRECTNESS
 [CORR-001] HIGH - Line 4
 Description: Missing "name" key raises KeyError before the None/attribute case can even matter
+kind: presence (the KeyError path exists in the code)
+evidence_level: E1 (verbatim quote at the location; E2 — a committed failing test that reproduces the KeyError — would be needed for this finding to block)
 Evidence: `results.append(user.name.upper())` — with input `users=[{"age": 20}]` (entry lacking the "name" key), the function raises `KeyError: 'name'` at line 4 instead of returning results; with `users=[{"name": None, "age": 20}]` it raises `AttributeError: 'NoneType' object has no attribute 'upper'`
+confidence: 0.9
+reviewer_model: [claude-opus-4.6] independence: context
 Recommendation: Skip entries without a usable name: `if user.age > 18 and user.name:` (guard against both missing key and None), or validate input shape at the boundary
 
 STAGE 3: CLARITY
