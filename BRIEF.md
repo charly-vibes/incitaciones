@@ -25,7 +25,7 @@ none
 - incitaciones-cel.6 — typesafe-verification: typed questions by finding kind + whitespace-normalised Stage A (EGRP G9) (slice 1) (status: open; priority: 1; age: 0d; blocked by: incitaciones-cel.5)
 - incitaciones-cel.8 — typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2) (status: open; priority: 1; age: 0d; blocked by: incitaciones-cel.5, incitaciones-cel.6)
 - incitaciones-i67 — docs: apply README front-door standard v0.4 (§5.1) (status: open; priority: 1; age: 25d)
-(15 more omitted)
+(18 more omitted)
 
 ## Blocked / waiting
 
@@ -43,7 +43,7 @@ none
 - incitaciones-cel — epic: EGRP skill changes — rule-of-5-universal and issue-review close their gaming incentives (status: open; priority: 1; age: 0d)
 - incitaciones-cel.1 — rule-of-5-universal: every lens runs; convergence only gates a 2nd iteration (EGRP G1) (status: open; priority: 1; age: 0d)
 - incitaciones-cel.2 — issue-review: all passes 0–5 always run; Pass 5 never skipped for AFK tickets (EGRP G1) (status: open; priority: 1; age: 0d)
-(17 more omitted)
+(20 more omitted)
 
 ## Parked
 
@@ -55,28 +55,28 @@ none
 
 ## Recent
 
+- d1045446b9931f942ba1b0269e752f23aecd5689 beads: EGRP ticket set + kaya epic export; refresh brief renders (2026-12-11T16:26:25Z)
+- e8991a1f738493c74a957e8b7c2a54a25e16bf0a chore(tools): commit ddl/wai toolchain upgrade config churn (2026-12-11T16:26:16Z)
 - 45572c1274c3c97fa079c70a26a93b9ab1540c87 fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate (2026-12-11T16:24:48Z)
 - e4ed0f22fa1ca74688cf46fe184d10dcaeb6ee66 beads: file incitaciones-o99 - issue-review split-recipe reference (2026-12-01T13:51:41Z)
 - d51ff3b1e0f7f803ba31660a4ddc0d3f2119de90 beads: file kaya-adoption epic + 4-child chain (incitaciones-b2w) (2026-11-25T17:16:00Z)
-- e3fb02289b9d7fde0a2722718ff10f4323d3e16a chore(wai): close session state - handoff + pending-resume marker (2026-11-24T16:22:24Z)
-- 22006414affc9fe875d53c312b0c691ab1e3c4de chore(release): stamp skills catalog v0.15.0 (2026-11-24T15:43:03Z)
 (195 more omitted)
 
 ## Health + confidence
 
-Health: **amber** — basis: signals — owner: none — reason: orphan_commits: 1 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate)
-- signal: orphan commits — 1 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate)
+Health: **amber** — basis: signals — owner: none — reason: orphan_commits: 3 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn)
+- signal: orphan commits — 3 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn)
 
 ## Sources & freshness
 
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
-| beads | present | 2026-12-11T16:25:48Z | fresh | none |
-| git | present | 2026-12-11T16:24:48Z | fresh | none |
+| beads | present | 2026-12-11T16:27:41Z | fresh | none |
+| git | present | 2026-12-11T16:26:25Z | fresh | none |
 | openspec | present | none | unknown | none |
 | whisper | present | 2026-12-11T16:12:10Z | fresh | none |
 | curation | present | 2026-11-18T21:12:08Z | stale | none |
 
 Curation: updated_at 2026-11-18T21:12:08Z; confirmed_at none.
 
-Freshness: generated_at 2026-12-11T16:26:10Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-11T16:27:45Z; per-source observed_at and staleness are listed above.

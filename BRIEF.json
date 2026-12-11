@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:26:10.063247855Z",
+    "generated_at": "2026-12-11T16:27:45.869858680Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:25:48Z",
+        "observed_at": "2026-12-11T16:27:41Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:24:48Z",
+        "observed_at": "2026-12-11T16:26:25Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -347,6 +347,18 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "d1045446b9931f942ba1b0269e752f23aecd5689",
+        "committed_at": "2026-12-11T16:26:25Z",
+        "subject": "beads: EGRP ticket set + kaya epic export; refresh brief renders",
+        "outcome": null
+      },
+      {
+        "sha": "e8991a1f738493c74a957e8b7c2a54a25e16bf0a",
+        "committed_at": "2026-12-11T16:26:16Z",
+        "subject": "chore(tools): commit ddl/wai toolchain upgrade config churn",
+        "outcome": null
+      },
+      {
         "sha": "45572c1274c3c97fa079c70a26a93b9ab1540c87",
         "committed_at": "2026-12-11T16:24:48Z",
         "subject": "fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate",
@@ -363,18 +375,6 @@
         "committed_at": "2026-11-25T17:16:00Z",
         "subject": "beads: file kaya-adoption epic + 4-child chain (incitaciones-b2w)",
         "outcome": null
-      },
-      {
-        "sha": "e3fb02289b9d7fde0a2722718ff10f4323d3e16a",
-        "committed_at": "2026-11-24T16:22:24Z",
-        "subject": "chore(wai): close session state - handoff + pending-resume marker",
-        "outcome": null
-      },
-      {
-        "sha": "22006414affc9fe875d53c312b0c691ab1e3c4de",
-        "committed_at": "2026-11-24T15:43:03Z",
-        "subject": "chore(release): stamp skills catalog v0.15.0",
-        "outcome": null
       }
     ],
     "health": {
@@ -383,23 +383,23 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "1 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate)"
+          "reason": "3 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn)"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 1 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate)"
+      "reason": "orphan_commits: 3 commits in the 14-day window link no tracker id or open work-item path: 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn)"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
         "blocked": 2,
-        "in_flight": 15,
-        "next": 17,
+        "in_flight": 18,
+        "next": 20,
         "recent": 195
       }
     },
-    "head_sha": "45572c1274c3c97fa079c70a26a93b9ab1540c87",
-    "source_hash": "ce9d4f705269c2f107a7976e2ffadea64cfb8c527dfe2a96e978f2f6f4e2c23a",
+    "head_sha": "d1045446b9931f942ba1b0269e752f23aecd5689",
+    "source_hash": "9d948130d51c93568db4ace523b5b9f76fcf6fa78185d636fa14888f23e9f99c",
     "warnings": []
   },
   "warnings": [],
