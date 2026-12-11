@@ -57,7 +57,7 @@ Read it at the start of your first session or when you need detailed guidance.
 Keep this managed block so `wai init` can refresh the instructions.
 
 
-<!-- provenance: generator=wai version=0.12.3 source=WAI sha=e91619f1 -->
+<!-- provenance: generator=wai version=0.13.0 source=WAI sha=e91619f1 -->
 <!-- WAI:END -->
 
 <!-- ah:managed:start -->
@@ -184,5 +184,5 @@ context before starting research or creating tickets.
 > check for known patterns. Do not rediscover what is already documented.
 
 
-<!-- provenance: generator=wai version=0.12.3 source=WAI:REFLECT:REF sha=73879972 -->
+<!-- provenance: generator=wai version=0.13.0 source=WAI:REFLECT:REF sha=73879972 -->
 <!-- WAI:REFLECT:REF:END -->

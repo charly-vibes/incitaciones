@@ -2,8 +2,8 @@ plugins = []
 
 [project]
 name = "sweep-incitaciones"
-version = "2026.10.10"
+version = "2026.11.17"
 description = ""
-tool_commit = "c0cde52"
+tool_commit = "5a9a135"
 
 [llm]
