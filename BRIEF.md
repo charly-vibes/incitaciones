@@ -25,7 +25,7 @@ none
 - incitaciones-2w4 — Measure paired next/renew savings with deduplicated replay cases (status: open; priority: 2; age: 43d)
 - incitaciones-96j — renew skill (session/references/renew) missing remediation-routing craft pattern (status: open; priority: 2; age: 0d)
 - incitaciones-ajp — Monitor router trigger behavior in live sessions; tune descriptions on evidence (status: open; priority: 2; age: 87d)
-(10 more omitted)
+(9 more omitted)
 
 ## Blocked / waiting
 
@@ -52,11 +52,11 @@ none
 
 ## Recent
 
+- 9480fbbf717f8399124d908cc1485287384e8f83 feat(content): sanitised EGRP research write-up, cross-linked from review prompts (incitaciones-cel.7) (2026-12-11T16:59:01Z)
+- 33d9158037c4dd05da1926b168a039e5862202b7 beads: claim incitaciones-cel.7 (sanitised EGRP write-up) (2026-12-11T16:55:24Z)
 - 4a5708256700dda0233ab62416090c5158312b6b beads: close incitaciones-cel.8 with evidence; export + brief renders (2026-12-11T16:55:03Z)
 - 8eb149caea440fc26244638f51ec706a9fdd0c47 feat(review): severity audit question, 20% MEDIUM/LOW sample, DEGRADED marking (EGRP G3 slice 2) (incitaciones-cel.8) (2026-12-11T16:54:58Z)
 - 2ccdec1c95dff552ffe2cc08072ab27476c4e1c4 beads: claim incitaciones-cel.8 (typesafe slice 2) (2026-12-11T16:54:04Z)
-- f7cd76721a3a73b496a23062fe778c0091cd0388 beads: close incitaciones-cel.6 with evidence; export + brief renders (2026-12-11T16:53:47Z)
-- de4c44115730e68a2fc25078c7d9572c79e71503 feat(review): kind-keyed TypeSafe questions, whitespace-normalised Stage A (EGRP G9 slice 1) (incitaciones-cel.6) (2026-12-11T16:53:35Z)
 (195 more omitted)
 
 ## Health + confidence
@@ -68,12 +68,12 @@ Health: **amber** — basis: signals — owner: none — reason: orphan_commits:
 
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
-| beads | present | 2026-12-11T16:55:24Z | fresh | none |
-| git | present | 2026-12-11T16:55:03Z | fresh | none |
+| beads | present | 2026-12-11T16:59:06Z | fresh | none |
+| git | present | 2026-12-11T16:59:01Z | fresh | none |
 | openspec | present | none | unknown | none |
 | whisper | present | 2026-12-11T16:36:25Z | fresh | none |
 | curation | present | 2026-11-18T21:12:08Z | stale | none |
 
 Curation: updated_at 2026-11-18T21:12:08Z; confirmed_at none.
 
-Freshness: generated_at 2026-12-11T16:55:24Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-11T16:59:06Z; per-source observed_at and staleness are listed above.

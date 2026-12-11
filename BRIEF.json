@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:55:24.367239256Z",
+    "generated_at": "2026-12-11T16:59:06.364987960Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:55:24Z",
+        "observed_at": "2026-12-11T16:59:06Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:55:03Z",
+        "observed_at": "2026-12-11T16:59:01Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -302,6 +302,18 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "9480fbbf717f8399124d908cc1485287384e8f83",
+        "committed_at": "2026-12-11T16:59:01Z",
+        "subject": "feat(content): sanitised EGRP research write-up, cross-linked from review prompts (incitaciones-cel.7)",
+        "outcome": null
+      },
+      {
+        "sha": "33d9158037c4dd05da1926b168a039e5862202b7",
+        "committed_at": "2026-12-11T16:55:24Z",
+        "subject": "beads: claim incitaciones-cel.7 (sanitised EGRP write-up)",
+        "outcome": null
+      },
+      {
         "sha": "4a5708256700dda0233ab62416090c5158312b6b",
         "committed_at": "2026-12-11T16:55:03Z",
         "subject": "beads: close incitaciones-cel.8 with evidence; export + brief renders",
@@ -317,18 +329,6 @@
         "sha": "2ccdec1c95dff552ffe2cc08072ab27476c4e1c4",
         "committed_at": "2026-12-11T16:54:04Z",
         "subject": "beads: claim incitaciones-cel.8 (typesafe slice 2)",
-        "outcome": null
-      },
-      {
-        "sha": "f7cd76721a3a73b496a23062fe778c0091cd0388",
-        "committed_at": "2026-12-11T16:53:47Z",
-        "subject": "beads: close incitaciones-cel.6 with evidence; export + brief renders",
-        "outcome": null
-      },
-      {
-        "sha": "de4c44115730e68a2fc25078c7d9572c79e71503",
-        "committed_at": "2026-12-11T16:53:35Z",
-        "subject": "feat(review): kind-keyed TypeSafe questions, whitespace-normalised Stage A (EGRP G9 slice 1) (incitaciones-cel.6)",
         "outcome": null
       }
     ],
@@ -347,13 +347,13 @@
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "in_flight": 10,
+        "in_flight": 9,
         "next": 15,
         "recent": 195
       }
     },
-    "head_sha": "4a5708256700dda0233ab62416090c5158312b6b",
-    "source_hash": "cfc424a9221a57505eab9c329de07107e30fac28d039a23b6cc52e90e570e354",
+    "head_sha": "9480fbbf717f8399124d908cc1485287384e8f83",
+    "source_hash": "caff3002c072c74653f0d4a1f99a27a0a4c8fe1085205a90a07e422de3800a1c",
     "warnings": []
   },
   "warnings": [],
