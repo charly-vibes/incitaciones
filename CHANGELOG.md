@@ -4,6 +4,11 @@
 
 - All five stages always run; convergence decides only whether a stage gets a 2nd iteration (max 2) — the "Early Stop" rule that let reviewers skip whole lenses is gone. Convergence criteria now define the new-issue rate explicitly (`new_k / cumulative_{k-1}`), and small diffs (<~50 lines or complexity:s) may use a compact single-response pass that still covers every lens. Source prompt mirrored.
 
+### Changed - EGRP G1/G5: issue-review passes always run; non-disclosure costs most (incitaciones-cel.2, incitaciones-cel.3)
+
+- All passes 0–5 always run; convergence only gates a 2nd iteration (max 2) and never skips passes — Pass 5 (executability) is never skipped for AFK tickets. The final report now shows all six passes ran.
+- Pass 0 non-disclosure now scores as badly as the worst honest value (EGRP G5): missing `base_commit` → `[PRE-003] HIGH` (same as STALE-TOUCHED), missing estimate → `[PRE-005] HIGH` (same as OVERSIZED, and Check 4 now reads `metadata.estimate_minutes` as well as the top-level key). The `bd update <id> --estimate 90` batch fix is replaced by derive-from-complexity-tag-plus-actuals or split. Pass 0 halts everything only when issues cannot be collected; per-ticket failures quarantine that ticket only. Source prompt mirrored.
+
 ## [0.15.0] - 2026-11-24
 
 ### 2026-11-24

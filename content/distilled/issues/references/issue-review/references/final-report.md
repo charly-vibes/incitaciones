@@ -9,7 +9,7 @@ Source: [Plan/spec/parent issue if known]
 
 ### Summary
 
-Total Issues Reviewed: [count]
+Issues Reviewed: [count]
 
 Issues Found by Severity:
 - CRITICAL: [count]
@@ -17,7 +17,7 @@ Issues Found by Severity:
 - MEDIUM: [count]
 - LOW: [count]
 
-Convergence: Pass [N]
+Passes run: 0-5 · Convergence iterations: [N]
 
 ### Tracer-Bullet Assessment
 

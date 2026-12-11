@@ -83,6 +83,8 @@ gh issue view <number>
 
 Perform 5 passes, each focusing on different aspects. After each pass (starting with pass 2), check for convergence.
 
+For Beads trackers, run a PASS 0 pre-flight first (mechanical checks: `metadata.files` coverage, `base_commit` freshness, estimate coverage, abandoned claims). Pass 0 stops ALL passes only when issues cannot be collected at all; any per-ticket Pass-0 failure quarantines that ticket only (exclude from the batch and flag it), never the whole review. A missing estimate is HIGH (same as oversized): derive it from the complexity tag plus recorded actuals of similar closed tickets, or split the ticket — never a blanket number. A missing `base_commit` is likewise HIGH, the same as a stale one.
+
 ### PASS 1 - Completeness & Clarity
 
 **Focus on:**
@@ -269,6 +271,8 @@ Convergence Check After Pass [N]:
 Status: [CONVERGED | ITERATE | NEEDS_HUMAN]
 ```
 
+Convergence never skips remaining passes — all passes 0-5 always run; it only gates whether the current pass iterates (max 2 iterations). Pass 5 (executability) is never skipped for AFK tickets.
+
 **Convergence criteria:**
 - **CONVERGED**: No new CRITICAL, <10% new issues vs previous pass, <20% false positives
 - **ITERATE**: Continue to next pass
@@ -379,7 +383,7 @@ Success criteria:
    - HIGH: Blocks specific work or causes confusion
    - MEDIUM: Could be clearer but workable
    - LOW: Minor improvements
-5. **If converged before pass 5** - Stop and report
+5. **Convergence** gates only iteration (max 2 per pass) — all passes 0-5 always run; produce the final report showing all six passes.
 
 ## Variations
 
