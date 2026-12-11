@@ -40,7 +40,7 @@ none
 - incitaciones-cel — epic: EGRP skill changes — rule-of-5-universal and issue-review close their gaming incentives (status: open; priority: 1; age: 0d)
 - incitaciones-cel.10 — HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2) (status: open; priority: 1; age: 0d)
 - incitaciones-i67 — docs: apply README front-door standard v0.4 (§5.1) (status: open; priority: 1; age: 25d)
-(16 more omitted)
+(15 more omitted)
 
 ## Parked
 
@@ -52,11 +52,11 @@ none
 
 ## Recent
 
+- 4a5708256700dda0233ab62416090c5158312b6b beads: close incitaciones-cel.8 with evidence; export + brief renders (2026-12-11T16:55:03Z)
 - 8eb149caea440fc26244638f51ec706a9fdd0c47 feat(review): severity audit question, 20% MEDIUM/LOW sample, DEGRADED marking (EGRP G3 slice 2) (incitaciones-cel.8) (2026-12-11T16:54:58Z)
 - 2ccdec1c95dff552ffe2cc08072ab27476c4e1c4 beads: claim incitaciones-cel.8 (typesafe slice 2) (2026-12-11T16:54:04Z)
 - f7cd76721a3a73b496a23062fe778c0091cd0388 beads: close incitaciones-cel.6 with evidence; export + brief renders (2026-12-11T16:53:47Z)
 - de4c44115730e68a2fc25078c7d9572c79e71503 feat(review): kind-keyed TypeSafe questions, whitespace-normalised Stage A (EGRP G9 slice 1) (incitaciones-cel.6) (2026-12-11T16:53:35Z)
-- ff21f16e58cfe983979fc1ba90e7d9a02a87413c beads: claim incitaciones-cel.6 (typesafe slice 1) (2026-12-11T16:52:37Z)
 (195 more omitted)
 
 ## Health + confidence
@@ -68,12 +68,12 @@ Health: **amber** — basis: signals — owner: none — reason: orphan_commits:
 
 | source | status | observed_at | staleness | detail |
 | --- | --- | --- | --- | --- |
-| beads | present | 2026-12-11T16:55:02Z | fresh | none |
-| git | present | 2026-12-11T16:54:58Z | fresh | none |
+| beads | present | 2026-12-11T16:55:24Z | fresh | none |
+| git | present | 2026-12-11T16:55:03Z | fresh | none |
 | openspec | present | none | unknown | none |
 | whisper | present | 2026-12-11T16:36:25Z | fresh | none |
 | curation | present | 2026-11-18T21:12:08Z | stale | none |
 
 Curation: updated_at 2026-11-18T21:12:08Z; confirmed_at none.
 
-Freshness: generated_at 2026-12-11T16:55:02Z; per-source observed_at and staleness are listed above.
+Freshness: generated_at 2026-12-11T16:55:24Z; per-source observed_at and staleness are listed above.

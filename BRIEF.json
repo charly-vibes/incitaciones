@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:55:02.663782118Z",
+    "generated_at": "2026-12-11T16:55:24.367239256Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:55:02Z",
+        "observed_at": "2026-12-11T16:55:24Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:54:58Z",
+        "observed_at": "2026-12-11T16:55:03Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -302,6 +302,12 @@
     "needs_retriage": [],
     "recent": [
       {
+        "sha": "4a5708256700dda0233ab62416090c5158312b6b",
+        "committed_at": "2026-12-11T16:55:03Z",
+        "subject": "beads: close incitaciones-cel.8 with evidence; export + brief renders",
+        "outcome": null
+      },
+      {
         "sha": "8eb149caea440fc26244638f51ec706a9fdd0c47",
         "committed_at": "2026-12-11T16:54:58Z",
         "subject": "feat(review): severity audit question, 20% MEDIUM/LOW sample, DEGRADED marking (EGRP G3 slice 2) (incitaciones-cel.8)",
@@ -324,12 +330,6 @@
         "committed_at": "2026-12-11T16:53:35Z",
         "subject": "feat(review): kind-keyed TypeSafe questions, whitespace-normalised Stage A (EGRP G9 slice 1) (incitaciones-cel.6)",
         "outcome": null
-      },
-      {
-        "sha": "ff21f16e58cfe983979fc1ba90e7d9a02a87413c",
-        "committed_at": "2026-12-11T16:52:37Z",
-        "subject": "beads: claim incitaciones-cel.6 (typesafe slice 1)",
-        "outcome": null
       }
     ],
     "health": {
@@ -348,12 +348,12 @@
       "applied": true,
       "omitted_counts": {
         "in_flight": 10,
-        "next": 16,
+        "next": 15,
         "recent": 195
       }
     },
-    "head_sha": "8eb149caea440fc26244638f51ec706a9fdd0c47",
-    "source_hash": "91c3c9abb59fe3d39195db6001dd9219bf000d94481c9b35c74e3860437ab8b0",
+    "head_sha": "4a5708256700dda0233ab62416090c5158312b6b",
+    "source_hash": "cfc424a9221a57505eab9c329de07107e30fac28d039a23b6cc52e90e570e354",
     "warnings": []
   },
   "warnings": [],
