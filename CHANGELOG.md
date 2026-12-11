@@ -1,4 +1,4 @@
-## [Unreleased]
+## [0.16.0] - 2026-12-11
 
 ### Changed - EGRP G1: rule-of-5-universal has no early stop (incitaciones-cel.1)
 
