@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:59:06.364987960Z",
+    "generated_at": "2026-12-11T17:24:35.504899659Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:59:06Z",
+        "observed_at": "2026-12-11T17:24:35Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:59:01Z",
+        "observed_at": "2026-12-11T17:14:57Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -128,16 +128,6 @@
         "confirmed_at": null
       },
       {
-        "id": "incitaciones-cel.10",
-        "title": "HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "incitaciones-i67",
         "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
@@ -204,6 +194,16 @@
         "priority": 2,
         "blocked_by": [],
         "age_days": 87,
+        "reason": null,
+        "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-anf",
+        "title": "just validate / pre-commit hook flakes: random file reported missing a frontmatter field it has",
+        "status": "open",
+        "priority": 2,
+        "blocked_by": [],
+        "age_days": 63,
         "reason": null,
         "confirmed_at": null
       }
@@ -278,16 +278,6 @@
         "confirmed_at": null
       },
       {
-        "id": "incitaciones-cel.10",
-        "title": "HITL: release incitaciones with EGRP skill changes + refresh installed skills across the fleet (EGRP Phase 2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "incitaciones-i67",
         "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
@@ -296,39 +286,49 @@
         "age_days": 25,
         "reason": null,
         "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-m1l",
+        "title": "Restore npm publication for tagged v0.14.3",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 43,
+        "reason": null,
+        "confirmed_at": null
       }
     ],
     "parked": [],
     "needs_retriage": [],
     "recent": [
       {
-        "sha": "9480fbbf717f8399124d908cc1485287384e8f83",
-        "committed_at": "2026-12-11T16:59:01Z",
-        "subject": "feat(content): sanitised EGRP research write-up, cross-linked from review prompts (incitaciones-cel.7)",
+        "sha": "79761d8a83302c1fb44717a9e40bf3159edc1224",
+        "committed_at": "2026-12-11T17:14:57Z",
+        "subject": "chore(skills): regen catalog with installed-version npm:0.16.0 (incitaciones-cel.10)",
         "outcome": null
       },
       {
-        "sha": "33d9158037c4dd05da1926b168a039e5862202b7",
-        "committed_at": "2026-12-11T16:55:24Z",
-        "subject": "beads: claim incitaciones-cel.7 (sanitised EGRP write-up)",
+        "sha": "4145b1d7666af002c348c384e0088d6abd9d5782",
+        "committed_at": "2026-12-11T17:14:41Z",
+        "subject": "0.16.0",
         "outcome": null
       },
       {
-        "sha": "4a5708256700dda0233ab62416090c5158312b6b",
-        "committed_at": "2026-12-11T16:55:03Z",
-        "subject": "beads: close incitaciones-cel.8 with evidence; export + brief renders",
+        "sha": "7d30abe863015ab5b079b42bb44809a265c56939",
+        "committed_at": "2026-12-11T17:14:37Z",
+        "subject": "docs(changelog): finalize 0.16.0 — EGRP skill changes (incitaciones-cel.10)",
         "outcome": null
       },
       {
-        "sha": "8eb149caea440fc26244638f51ec706a9fdd0c47",
-        "committed_at": "2026-12-11T16:54:58Z",
-        "subject": "feat(review): severity audit question, 20% MEDIUM/LOW sample, DEGRADED marking (EGRP G3 slice 2) (incitaciones-cel.8)",
+        "sha": "ecca0afb49182cc2119b381370a48dbdf4669ddf",
+        "committed_at": "2026-12-11T16:59:21Z",
+        "subject": "chore(skills): regenerate skills catalog + pi resources from EGRP distilled changes",
         "outcome": null
       },
       {
-        "sha": "2ccdec1c95dff552ffe2cc08072ab27476c4e1c4",
-        "committed_at": "2026-12-11T16:54:04Z",
-        "subject": "beads: claim incitaciones-cel.8 (typesafe slice 2)",
+        "sha": "660d6dcee6985f59d3b1456f22d48b53ab07104f",
+        "committed_at": "2026-12-11T16:59:06Z",
+        "subject": "beads: close incitaciones-cel.7 with evidence; export + brief renders",
         "outcome": null
       }
     ],
@@ -338,22 +338,22 @@
       "signals": [
         {
           "kind": "orphan_commits",
-          "reason": "8 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 2d29a93341d27021dd66cf53ccaac225ee398b7d (beads: close EGRP wave B (cel.5, cel.9) with evidence; export + brief renders); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e6ff96c05a5b84e3165850c07a08a812437b944e (beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
+          "reason": "10 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 2d29a93341d27021dd66cf53ccaac225ee398b7d (beads: close EGRP wave B (cel.5, cel.9) with evidence; export + brief renders); 4145b1d7666af002c348c384e0088d6abd9d5782 (0.16.0); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e6ff96c05a5b84e3165850c07a08a812437b944e (beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); ecca0afb49182cc2119b381370a48dbdf4669ddf (chore(skills): regenerate skills catalog + pi resources from EGRP distilled changes); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
         }
       ],
       "owner": null,
-      "reason": "orphan_commits: 8 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 2d29a93341d27021dd66cf53ccaac225ee398b7d (beads: close EGRP wave B (cel.5, cel.9) with evidence; export + brief renders); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e6ff96c05a5b84e3165850c07a08a812437b944e (beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
+      "reason": "orphan_commits: 10 commits in the 14-day window link no tracker id or open work-item path: 29173ac30d1f17ac615d193df103491d486b0c67 (beads: claim EGRP wave A+B tickets (cel.1,cel.2,cel.3,cel.4,cel.5,cel.9)); 2d29a93341d27021dd66cf53ccaac225ee398b7d (beads: close EGRP wave B (cel.5, cel.9) with evidence; export + brief renders); 4145b1d7666af002c348c384e0088d6abd9d5782 (0.16.0); 45572c1274c3c97fa079c70a26a93b9ab1540c87 (fix(sad): pay down blocking doc-prose debt, adopt baseline, wire gate); d1045446b9931f942ba1b0269e752f23aecd5689 (beads: EGRP ticket set + kaya epic export; refresh brief renders); e22b92927269ac384b30d345e31589085a2a93f9 (beads: file craft-patterns red tickets (renew marker, close budget) found by just ci); e6ff96c05a5b84e3165850c07a08a812437b944e (beads: close EGRP wave A (cel.1-cel.4) with evidence; export + brief renders); e8991a1f738493c74a957e8b7c2a54a25e16bf0a (chore(tools): commit ddl/wai toolchain upgrade config churn); ecca0afb49182cc2119b381370a48dbdf4669ddf (chore(skills): regenerate skills catalog + pi resources from EGRP distilled changes); f42979299251211cc6824a9c7e0fd6ca40f5d18a (chore(wai): close session state - sad gate landing + housekeeping handoff)"
     },
     "truncation": {
       "applied": true,
       "omitted_counts": {
-        "in_flight": 9,
-        "next": 15,
+        "in_flight": 8,
+        "next": 14,
         "recent": 195
       }
     },
-    "head_sha": "9480fbbf717f8399124d908cc1485287384e8f83",
-    "source_hash": "caff3002c072c74653f0d4a1f99a27a0a4c8fe1085205a90a07e422de3800a1c",
+    "head_sha": "79761d8a83302c1fb44717a9e40bf3159edc1224",
+    "source_hash": "6e15a2a21e48286f2ab5f225c909ab9c3c303acf303ec6c924d17f7b26717624",
     "warnings": []
   },
   "warnings": [],
