@@ -6,19 +6,19 @@
   "data": {
     "schema_version": "brief.v1",
     "as_of": "2026-12-11",
-    "generated_at": "2026-12-11T16:53:47.638128376Z",
+    "generated_at": "2026-12-11T16:54:04.630723701Z",
     "sources": [
       {
         "name": "beads",
         "status": "present",
-        "observed_at": "2026-12-11T16:53:40Z",
+        "observed_at": "2026-12-11T16:53:52Z",
         "staleness": "fresh",
         "detail": null
       },
       {
         "name": "git",
         "status": "present",
-        "observed_at": "2026-12-11T16:53:35Z",
+        "observed_at": "2026-12-11T16:53:47Z",
         "staleness": "fresh",
         "detail": null
       },
@@ -142,7 +142,7 @@
       {
         "id": "incitaciones-cel.8",
         "title": "typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2)",
-        "status": "open",
+        "status": "in_progress",
         "priority": 1,
         "blocked_by": [],
         "age_days": 0,
@@ -304,16 +304,6 @@
         "confirmed_at": null
       },
       {
-        "id": "incitaciones-cel.8",
-        "title": "typesafe-verification: separate severity question + random 20% MEDIUM/LOW sample + DEGRADED banner (EGRP G3) (slice 2)",
-        "status": "open",
-        "priority": 1,
-        "blocked_by": [],
-        "age_days": 0,
-        "reason": null,
-        "confirmed_at": null
-      },
-      {
         "id": "incitaciones-i67",
         "title": "docs: apply README front-door standard v0.4 (§5.1)",
         "status": "open",
@@ -322,11 +312,27 @@
         "age_days": 25,
         "reason": null,
         "confirmed_at": null
+      },
+      {
+        "id": "incitaciones-m1l",
+        "title": "Restore npm publication for tagged v0.14.3",
+        "status": "open",
+        "priority": 1,
+        "blocked_by": [],
+        "age_days": 43,
+        "reason": null,
+        "confirmed_at": null
       }
     ],
     "parked": [],
     "needs_retriage": [],
     "recent": [
+      {
+        "sha": "f7cd76721a3a73b496a23062fe778c0091cd0388",
+        "committed_at": "2026-12-11T16:53:47Z",
+        "subject": "beads: close incitaciones-cel.6 with evidence; export + brief renders",
+        "outcome": null
+      },
       {
         "sha": "de4c44115730e68a2fc25078c7d9572c79e71503",
         "committed_at": "2026-12-11T16:53:35Z",
@@ -350,12 +356,6 @@
         "committed_at": "2026-12-11T16:51:50Z",
         "subject": "feat(review,issues): closed five-item escalation list replaces open-ended ESCALATE/NEEDS_HUMAN (EGRP G7) (incitaciones-cel.9)",
         "outcome": null
-      },
-      {
-        "sha": "828c18d8452dd04f626632dc822c6cfd3f90d3af",
-        "committed_at": "2026-12-11T16:51:46Z",
-        "subject": "feat(review): structured finding record with evidence level, kind, confidence, reviewer_model (EGRP G2/G9) (incitaciones-cel.5)",
-        "outcome": null
       }
     ],
     "health": {
@@ -374,12 +374,12 @@
       "applied": true,
       "omitted_counts": {
         "in_flight": 11,
-        "next": 15,
+        "next": 14,
         "recent": 195
       }
     },
-    "head_sha": "de4c44115730e68a2fc25078c7d9572c79e71503",
-    "source_hash": "25dd3a42f20a5c0fa1abc72db13d4aa39d23f5f1d77009515a8f10317314f4dc",
+    "head_sha": "f7cd76721a3a73b496a23062fe778c0091cd0388",
+    "source_hash": "592c3a49981b9e1f0a8c01fb7f9293bc009212e64fd3c18f0e9168961febdab8",
     "warnings": []
   },
   "warnings": [],
