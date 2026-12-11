@@ -276,7 +276,12 @@ Convergence never skips remaining passes — all passes 0-5 always run; it only 
 **Convergence criteria:**
 - **CONVERGED**: No new CRITICAL, <10% new issues vs previous pass, <20% false positives
 - **ITERATE**: Continue to next pass
-- **NEEDS_HUMAN**: Found blocking issues requiring human judgment
+- **NEEDS_HUMAN**: escalate to the human ONLY for these five; everything else becomes a ticket (tracked, do not interrupt):
+    1. **R2 actions** — irreversible real-world actions (deploy, delete/purge data, spend money, external communication).
+    2. **Core-spec change** — altering or removing a frozen acceptance-scenario core (needs a new signed revision).
+    3. **Conflicting sources** — authoritative inputs disagree and no precedence rule resolves it.
+    4. **E2/E3 disagreement** — the executable falsifier (E2) and independent reviewer agreement (E3) still disagree after re-check.
+    5. **Breaker** — EGRP G8 breaker tripped: main red > 24h, or an escape on a frozen scenario.
 
 **If CONVERGED before Pass 5:** Stop and report final findings.
 

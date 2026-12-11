@@ -13,6 +13,14 @@
 
 - The rule-of-5-universal domain examples no longer model severity inflation or unevidenced "potential" claims: the empty-list EDGE false positive is replaced by the real `age > 18` boundary finding (quote + concrete input + honest MEDIUM with the spec-ambiguity stated), and both CORRECTNESS examples now carry verbatim quotes plus falsifiable failing inputs.
 
+### Changed - EGRP G2/G9: findings carry evidence level, kind, confidence, reviewer_model (incitaciones-cel.5)
+
+- The rule-of-5-universal output templates and the issue-review final report now use one canonical finding record with `kind: presence|false-statement|absence` (declared at creation), `evidence_level: E0–E3` with a legend ("E0 never blocks"), `confidence`, and `reviewer_model` + `independence` per finding, plus a per-lens blocking table (code Correctness/Edge blocks on E2; prose/plans on E1+E3). A worked example in examples.md exercises each field.
+
+### Changed - EGRP G7: closed escalation list replaces open-ended ESCALATE/NEEDS_HUMAN (incitaciones-cel.9)
+
+- rule-of-5-universal criteria and issue-review convergence now escalate to the human only for exactly five things: R2 actions, core-spec changes, conflicting sources, E2/E3 disagreement, and a tripped breaker (main red > 24h or frozen-scenario escape). Everything else becomes a ticket.
+
 ## [0.15.0] - 2026-11-24
 
 ### 2026-11-24

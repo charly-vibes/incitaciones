@@ -24,10 +24,13 @@ Status: [CONVERGED | CONTINUE]
 - Small diffs (under ~50 changed lines or complexity:s) may run as a compact single-response pass covering all five lenses; it is a compression of the stages, never a skip of any lens.
 
 ## Escalation Rules
-- **ESCALATE_TO_HUMAN** if:
-    - After 5 stages, still finding CRITICAL issues OR
-    - Uncertain about severity or correctness OR
-    - False positive rate > 30%
+- Escalate to the human (**ESCALATE_TO_HUMAN**) ONLY for these five conditions; everything else becomes a ticket (carry the finding forward as a tracked item, do not interrupt the human):
+    1. **R2 actions** — irreversible real-world actions (deploy, delete/purge data, spend money, external communication).
+    2. **Core-spec change** — altering or removing a frozen acceptance-scenario core (needs a new signed revision).
+    3. **Conflicting sources** — authoritative inputs disagree and no precedence rule resolves it.
+    4. **E2/E3 disagreement** — the executable falsifier (E2) and independent reviewer agreement (E3) still disagree after re-check.
+    5. **Breaker** — EGRP G8 breaker tripped: main red > 24h, or an escape on a frozen scenario.
+- High CRITICAL counts and false positive rate breaches are handled by the iteration rules and tickets above, never by human escalation.
 
 ## Convergence Check Output Format
 ```
