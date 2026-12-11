@@ -21,6 +21,10 @@
 
 - rule-of-5-universal criteria and issue-review convergence now escalate to the human only for exactly five things: R2 actions, core-spec changes, conflicting sources, E2/E3 disagreement, and a tripped breaker (main red > 24h or frozen-scenario escape). Everything else becomes a ticket.
 
+### Changed - EGRP G9: typed TypeSafe questions + whitespace-normalised quote checks (incitaciones-cel.6)
+
+- The typesafe-verification pass now selects the verification question from the finding's declared `kind` (presence / false-statement / absence) instead of one generic question that misread kinds (measured: 8/9 findings wrongly routed to REVIEW_REQUIRED untyped → 5/9 typed), and Stage A quote matching normalises whitespace so hard-wrapped quotes are no longer flagged as fabricated. Rationale documented in the reference.
+
 ## [0.15.0] - 2026-11-24
 
 ### 2026-11-24

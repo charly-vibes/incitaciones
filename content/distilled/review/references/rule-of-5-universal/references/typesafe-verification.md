@@ -29,7 +29,9 @@ questions, thresholds, or request shape at review time.
 For each finding at or above `VERIFY_SEVERITIES`, check mechanically:
 
 1. Does the referenced location exist (file:line, section, paragraph)?
-2. Does any quoted evidence appear verbatim in the artifact under review?
+2. Does any quoted evidence match the artifact under review after whitespace
+   normalisation — collapse every whitespace run (spaces, newlines, indentation)
+   to a single space in both quote and artifact, then compare?
 
 - Both pass → send to Stage B.
 - Location missing or quote absent → verdict `fabricated` **without an API call**
@@ -38,13 +40,15 @@ For each finding at or above `VERIFY_SEVERITIES`, check mechanically:
 
 ## Stage B — One parallel verification request
 
-`state` = the artifact text plus the surviving findings (id, location, claim,
-evidence). Ask **one Choice question per finding**, all in the same request:
+`state` = the artifact text plus the surviving findings (id, kind, location,
+claim, evidence). Each finding's `kind` (`presence` | `false-statement` |
+`absence`) selects its question template below. Ask **one Choice question per
+finding**, all in the same request:
 
 ```json
 {
   "model": "jev-latest",
-  "state": { "artifact": "...", "findings": [ { "id": "CORR-001", "location": "...", "claim": "...", "evidence": "..." } ] },
+  "state": { "artifact": "...", "findings": [ { "id": "CORR-001", "kind": "presence", "location": "...", "claim": "...", "evidence": "..." } ] },
   "questions": {
     "verify_CORR-001": {
       "type": "choice",
@@ -63,10 +67,37 @@ evidence). Ask **one Choice question per finding**, all in the same request:
 }
 ```
 
-Generate one `verify_<ID>` question per finding. Never ask about multiple findings
-in one question.
+Generate one `verify_<ID>` question per finding, using the template its `kind`
+declares. Never ask about multiple findings in one question.
+
+**Question templates by `finding.kind`:**
+
+- `presence`: "Does the `artifact` at the location named in `finding` contain
+  evidence that supports `finding.claim`?"
+- `false-statement`: "Does the `artifact` at that location actually make the
+  statement `finding.claim` says is false — and is that statement false as
+  claimed?"
+- `absence`: "Is the absence real — does the `artifact` at/around the named
+  location genuinely lack the handling, section, or content `finding.claim`
+  says is missing?"
+
+The JSON example above shows a `presence` finding; questions for
+`false-statement` and `absence` findings use their templates verbatim.
+
+## Why typed questions
+
+In the EGRP v0.1 review, the single untyped question sent 8/9 findings to
+`REVIEW_REQUIRED`: CORRECTNESS findings were misread as "contradicted", and
+absence findings as "unsupported", because the template asked about supporting
+evidence regardless of what the claim asserted. Typed questions (keyed by the
+finding's declared `kind`) reduced that to 5/9.
 
 ## Stage C — Verdict mapping
+
+The finding's `kind` selects the question, so verdict semantics stay per-kind:
+e.g. `unsupported` on an `absence` question means the claimed absence could not
+be confirmed, not that a statement is contradicted. The verdicts themselves are
+unchanged.
 
 | Verdict | Action |
 | --- | --- |
