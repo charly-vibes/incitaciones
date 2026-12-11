@@ -22,7 +22,7 @@ Review any intellectual artifact (code, plans, research, issues, specs, docs) us
 (Validation rule); unevidenced findings are never flagged.
 
 ## Core Philosophy
-"Breadth-first exploration, then editorial passes." Don't aim for perfection in early stages. Each stage builds on insights from previous stages.
+"Breadth-first exploration, then editorial passes." Don't aim for perfection in early stages; each stage builds on the last.
 
 ## Procedure
 1.  **Stage 1: DRAFT** - Evaluate overall shape and sound approach. Focus on architecture, organization, and scope.
@@ -37,7 +37,7 @@ Review any intellectual artifact (code, plans, research, issues, specs, docs) us
 - **Specificity:** Reference exact locations (file:line, section, paragraph).
 - **Actionability:** Suggest specific solutions, don't just identify problems.
 - **Validation:** Confirm issues exist; do not flag "potential" issues without evidence. If the `TYPESAFE_API_KEY` environment variable is set, apply `references/typesafe-verification.md` in place of self-reported validation. If it is not set (or the API fails), mark findings `UNVERIFIED`, print the banner defined there, and proceed with self-reported validation.
-- **Early Stop:** Stop if convergence criteria are met before Stage 5.
+- **No early stop:** all five stages always run; convergence only gates a 2nd iteration (max 2).
 
 ## References
 - **Templates:** Use `references/templates.md` for the exact output format of each stage and the final report.
@@ -57,10 +57,12 @@ Perform this check after Stage 2, Stage 3, and Stage 4.
 New CRITICAL issues: [count]
 Total new issues: [count]
 New issues vs Previous Stage: [percentage change]
+New-issue rate (new_k / cumulative_{k-1}): [percentage]
 Status: [CONVERGED | CONTINUE]
 ```
 
 ## Convergence Rules
+- New-issue rate = new issues found in stage k / cumulative issues found through stage k-1 (new_k / cumulative_{k-1}).
 - **CONVERGED** if:
     - No new CRITICAL issues AND
     - New issue rate < 10% vs previous stage AND
@@ -68,17 +70,24 @@ Status: [CONVERGED | CONTINUE]
 - **CONTINUE** if:
     - New issues found that need addressing and do not meet the above criteria.
 
+## Compact pass
+- Small diffs (under ~50 changed lines or complexity:s) may run as a compact single-response pass covering all five lenses; it is a compression of the stages, never a skip of any lens.
+
 ## Escalation Rules
-- **ESCALATE_TO_HUMAN** if:
-    - After 5 stages, still finding CRITICAL issues OR
-    - Uncertain about severity or correctness OR
-    - False positive rate > 30%
+- Escalate to the human (**ESCALATE_TO_HUMAN**) ONLY for these five conditions; everything else becomes a ticket (carry the finding forward as a tracked item, do not interrupt the human):
+    1. **R2 actions** — irreversible real-world actions (deploy, delete/purge data, spend money, external communication).
+    2. **Core-spec change** — altering or removing a frozen acceptance-scenario core (needs a new signed revision).
+    3. **Conflicting sources** — authoritative inputs disagree and no precedence rule resolves it.
+    4. **E2/E3 disagreement** — the executable falsifier (E2) and independent reviewer agreement (E3) still disagree after re-check.
+    5. **Breaker** — EGRP G8 breaker tripped: main red > 24h, or an escape on a frozen scenario.
+- High CRITICAL counts and false positive rate breaches are handled by the iteration rules and tickets above, never by human escalation.
 
 ## Convergence Check Output Format
 ```
 New CRITICAL issues: [count]
 Total new issues: [count]
 New issues vs Previous Stage: [percentage change]
+New-issue rate (new_k / cumulative_{k-1}): [percentage]
 Estimated false positive rate: [percentage]
 Status: [CONVERGED | CONTINUE | NEEDS_ITERATION | ESCALATE_TO_HUMAN]
 ```
@@ -109,9 +118,13 @@ Shape Quality: GOOD - Simple function, clear structure
 
 STAGE 2: CORRECTNESS
 [CORR-001] HIGH - Line 4
-Description: No null check on user.name
-Evidence: Will crash if user.name is None
-Recommendation: Add null check: `if user.name: results.append(user.name.upper())`
+Description: Missing "name" key raises KeyError before the None/attribute case can even matter
+kind: presence (the KeyError path exists in the code)
+evidence_level: E1 (verbatim quote at the location; E2 — a committed failing test that reproduces the KeyError — would be needed for this finding to block)
+Evidence: `results.append(user.name.upper())` — with input `users=[{"age": 20}]` (entry lacking the "name" key), the function raises `KeyError: 'name'` at line 4 instead of returning results; with `users=[{"name": None, "age": 20}]` it raises `AttributeError: 'NoneType' object has no attribute 'upper'`
+confidence: 0.9
+reviewer_model: [claude-opus-4.6] independence: context
+Recommendation: Skip entries without a usable name: `if user.age > 18 and user.name:` (guard against both missing key and None), or validate input shape at the boundary
 
 STAGE 3: CLARITY
 [CLAR-001] MEDIUM - Function name
@@ -119,9 +132,10 @@ Description: "process_users" is vague
 Recommendation: Rename to "get_adult_user_names_uppercase"
 
 STAGE 4: EDGE CASES
-[EDGE-001] HIGH - Line 2
-Description: Empty users list not handled efficiently
-Recommendation: Add early return: `if not users: return []`
+[EDGE-001] MEDIUM - Line 3
+Description: Boundary excludes 18-year-olds — likely unintended, but intent is a spec question
+Evidence: `if user.age > 18:` — with input `users=[{"name": "a", "age": 18}]` the function returns `[]`, silently dropping an 18-year-old from an adult-users result
+Recommendation: Confirm the intended boundary with the spec owner (reviewer cannot decide whether 18 counts as adult — hence MEDIUM, not HIGH), then use `>=` or document the exclusion
 
 STAGE 5: EXCELLENCE
 Production Ready: WITH_NOTES - Fix CORR-001 and EDGE-001 first
@@ -138,10 +152,10 @@ STAGE 1: DRAFT
 Shape Quality: FAIR - Missing rollback phase and testing phase
 
 STAGE 2: CORRECTNESS
-[CORR-001] CRITICAL - Phase 3
-Description: Assumes JWT library handles all validation automatically
-Evidence: Most libraries require explicit error handling
-Recommendation: Add error handling to Phase 3, add test for invalid tokens
+[CORR-001] HIGH - Phase 3
+Description: Plan has no phase for JWT error handling, so invalid/expired tokens may reach protected routes
+Evidence: The plan's phase list contains no error-handling or failure-path phase — Phase 3 is the last step and covers only "JWT integration"; with the plan as written, a deployment following it verbatim ships routes that accept requests before any expired-token or invalid-signature rejection path exists or is tested
+Recommendation: Add an explicit error-handling step to Phase 3 (verify signature and expiry, reject with 401) and a test phase covering invalid and expired tokens
 
 STAGE 3: CLARITY
 [CLAR-001] HIGH - Phase 2
@@ -163,90 +177,40 @@ Production Ready: NO - Fix CORR-001 and add missing phases
 
 # Rule of 5 Output Templates
 
-Use these templates for each stage of the review and the final report.
+All stages report findings as this record:
+
+```
+[ID-NNN] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
+kind: [presence | false-statement | absence]
+evidence_level: [E0 | E1 | E2 | E3]
+Evidence: [E1 verbatim quote · E2 falsifier + result · E0 why still report]
+confidence: [0-1]
+reviewer_model: [model] independence: [context | model]
+```
+
+Evidence levels: E0 assertion, never blocks; E1 verbatim quote at location; E2 executable falsifier (fails at HEAD, passes after fix, committed); E3 two independent reviewers agree.
+
+Blocking by lens:
+
+| Lens | Code blocks with | Prose/plans block with |
+|---|---|---|
+| Correctness/Edge | E2 | E1+E3 |
+| Draft/shape | E1+E3 | E1+E3 |
 
 ## Stage 1: DRAFT
-```
-STAGE 1: DRAFT
-
-Assessment: [1-2 sentences on overall shape]
-
-Major Issues:
-[DRAFT-001] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
-Description: [What's wrong structurally]
-Recommendation: [How to fix]
-
-[DRAFT-002] ...
-
-Shape Quality: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 1: DRAFT` · Assessment: [1-2 sentences on overall shape] · Major Issues: finding records ([DRAFT-001] ...), fields: Description · Shape Quality: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 2: CORRECTNESS
-```
-STAGE 2: CORRECTNESS
-
-Issues Found:
-[CORR-001] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
-Description: [What's incorrect]
-Evidence: [Why this is wrong]
-Recommendation: [How to fix with specifics]
-
-[CORR-002] ...
-
-Correctness Quality: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 2: CORRECTNESS` · Issues Found: finding records ([CORR-001] ...), fields: Description, Evidence, Recommendation · Correctness Quality: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 3: CLARITY
-```
-STAGE 3: CLARITY
-
-Issues Found:
-[CLAR-001] [HIGH|MEDIUM|LOW] - [Location]
-Description: [What's unclear]
-Impact: [Why this matters]
-Recommendation: [How to improve clarity]
-
-[CLAR-002] ...
-
-Clarity Quality: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 3: CLARITY` · Issues Found: finding records ([CLAR-001] ...), fields: Description, Impact: [Why this matters] · Clarity Quality: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 4: EDGE CASES
-```
-STAGE 4: EDGE CASES
-
-Issues Found:
-[EDGE-001] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
-Description: [What edge case is unhandled]
-Scenario: [When this could happen]
-Impact: [What goes wrong]
-Recommendation: [How to handle it]
-
-[EDGE-002] ...
-
-Edge Case Coverage: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 4: EDGE CASES` · Issues Found: finding records ([EDGE-001] ...), fields: Description, Scenario: [When this could happen], Impact: [What goes wrong] · Edge Case Coverage: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 5: EXCELLENCE
-```
-STAGE 5: EXCELLENCE
-
-Final Polish Issues:
-[EXCL-001] [HIGH|MEDIUM|LOW] - [Location]
-Description: [What could be better]
-Recommendation: [How to achieve excellence]
-
-[EXCL-002] ...
-
-Excellence Assessment:
-- Structure: [EXCELLENT|GOOD|FAIR|POOR]
-- Correctness: [EXCELLENT|GOOD|FAIR|POOR]
-- Clarity: [EXCELLENT|GOOD|FAIR|POOR]
-- Edge Cases: [EXCELLENT|GOOD|FAIR|POOR]
-- Overall: [EXCELLENT|GOOD|FAIR|POOR]
-
-Production Ready: [YES|NO|WITH_NOTES]
-```
+`STAGE 5: EXCELLENCE` · Final Polish Issues: finding records ([EXCL-001] ...), fields: Description, Recommendation · Excellence Assessment: Structure/Correctness/Clarity/Edge Cases/Overall: [EXCELLENT|GOOD|FAIR|POOR] · Production Ready: [YES|NO|WITH_NOTES]
 
 ## Final Report
 ```
@@ -273,17 +237,12 @@ GOOD: "[ID] [HIGH] §2 promises three contributions, body delivers two - add it 
 
 ## Top 3 Critical Findings
 
-1. [ID] [Description] - [Location]
+1. [ID] [Description] - [Location] (full finding record)
    Impact: [Why this matters]
    Fix: [What to do]
 
-2. [ID] [Description] - [Location]
-   Impact: [Why this matters]
-   Fix: [What to do]
-
-3. [ID] [Description] - [Location]
-   Impact: [Why this matters]
-   Fix: [What to do]
+2. ... (repeat finding record)
+3. ... (repeat finding record)
 
 ## Stage-by-Stage Quality
 
@@ -322,6 +281,35 @@ BANNER: Findings NOT verified by TypeSafe (API unavailable or key absent).
 Self-reported validation in effect; treat false-positive estimates as unmeasured.
 ```
 
+**DEGRADED run-marking.** When the API call fails or the key is absent, the RUN
+is marked `DEGRADED` in the final report / run record — the banner above is
+still printed, but the run is never silently skipped. A `DEGRADED` run counts
+as **unverified**: gates that require verified evidence must treat every finding
+from it as unverified and must not pass on self-reported validation alone.
+
+## Severity question (separate from verification)
+
+Every finding at or above `VERIFY_SEVERITIES` gets a SECOND, separate question
+in the same parallel request — never merged into the verification question:
+
+> "Is the finding's declared severity correct — is the issue at least as
+> severe as declared?"
+
+One question per finding per concern: `verify_<ID>` checks the claim,
+`severity_<ID>` checks the rating. Criteria:
+
+- `confirmed` — the severity is right, or the issue is actually understated.
+- `downgrade` — the issue is real but less severe than declared; name the
+  correct severity.
+- `unconfirmable` — cannot tell from the artifact; keep the declared severity.
+
+**Random 20% MEDIUM/LOW sample.** Additionally, a random 20% of MEDIUM/LOW
+findings are sampled into the SAME severity question (`severity_<ID>` only —
+they get no `verify_<ID>` question). The draw must be deterministic-unpredictable
+and documented, e.g. SHA-256 of `finding.id + review_date`, sampled when
+`sha256(finding.id + review_date) mod 100 < 20`. Purpose: catch systematic
+under-rating below the `VERIFY_SEVERITIES` line.
+
 Use this procedure as-is; consult the `typesafe-ai` skill or docs.typesafe.ai only
 for SDK-language bindings beyond the HTTP call specified here. Do not re-derive
 questions, thresholds, or request shape at review time.
@@ -341,7 +329,9 @@ questions, thresholds, or request shape at review time.
 For each finding at or above `VERIFY_SEVERITIES`, check mechanically:
 
 1. Does the referenced location exist (file:line, section, paragraph)?
-2. Does any quoted evidence appear verbatim in the artifact under review?
+2. Does any quoted evidence match the artifact under review after whitespace
+   normalisation — collapse every whitespace run (spaces, newlines, indentation)
+   to a single space in both quote and artifact, then compare?
 
 - Both pass → send to Stage B.
 - Location missing or quote absent → verdict `fabricated` **without an API call**
@@ -350,13 +340,15 @@ For each finding at or above `VERIFY_SEVERITIES`, check mechanically:
 
 ## Stage B — One parallel verification request
 
-`state` = the artifact text plus the surviving findings (id, location, claim,
-evidence). Ask **one Choice question per finding**, all in the same request:
+`state` = the artifact text plus the surviving findings (id, kind, location,
+claim, evidence). Each finding's `kind` (`presence` | `false-statement` |
+`absence`) selects its question template below. Ask **one Choice question per
+finding**, all in the same request:
 
 ```json
 {
   "model": "jev-latest",
-  "state": { "artifact": "...", "findings": [ { "id": "CORR-001", "location": "...", "claim": "...", "evidence": "..." } ] },
+  "state": { "artifact": "...", "findings": [ { "id": "CORR-001", "kind": "presence", "location": "...", "claim": "...", "evidence": "..." } ] },
   "questions": {
     "verify_CORR-001": {
       "type": "choice",
@@ -375,10 +367,37 @@ evidence). Ask **one Choice question per finding**, all in the same request:
 }
 ```
 
-Generate one `verify_<ID>` question per finding. Never ask about multiple findings
-in one question.
+Generate one `verify_<ID>` question per finding, using the template its `kind`
+declares. Never ask about multiple findings in one question.
+
+**Question templates by `finding.kind`:**
+
+- `presence`: "Does the `artifact` at the location named in `finding` contain
+  evidence that supports `finding.claim`?"
+- `false-statement`: "Does the `artifact` at that location actually make the
+  statement `finding.claim` says is false — and is that statement false as
+  claimed?"
+- `absence`: "Is the absence real — does the `artifact` at/around the named
+  location genuinely lack the handling, section, or content `finding.claim`
+  says is missing?"
+
+The JSON example above shows a `presence` finding; questions for
+`false-statement` and `absence` findings use their templates verbatim.
+
+## Why typed questions
+
+In the EGRP v0.1 review, the single untyped question sent 8/9 findings to
+`REVIEW_REQUIRED`: CORRECTNESS findings were misread as "contradicted", and
+absence findings as "unsupported", because the template asked about supporting
+evidence regardless of what the claim asserted. Typed questions (keyed by the
+finding's declared `kind`) reduced that to 5/9.
 
 ## Stage C — Verdict mapping
+
+The finding's `kind` selects the question, so verdict semantics stay per-kind:
+e.g. `unsupported` on an `absence` question means the claimed absence could not
+be confirmed, not that a statement is contradicted. The verdicts themselves are
+unchanged.
 
 | Verdict | Action |
 | --- | --- |
@@ -387,6 +406,7 @@ in one question.
 | `fabricated` (Stage A or B) | Drop; file CRITICAL meta-finding `[META-<n>]` against the review pass |
 | Any verdict with confidence < `CONFIDENCE_GATE` | Keep finding, mark `REVIEW_REQUIRED`, route to `ESCALATE_TO_HUMAN` |
 | Findings below `VERIFY_SEVERITIES` | Mark `UNVERIFIED`; excluded from FP-rate arithmetic |
+| Severity question `downgrade` (incl. sampled 20% MEDIUM/LOW) | File a **META finding** against the `reviewer_model` (and the autonomy level, if one is in play) citing the correct severity; do NOT silently edit the rating. The original finding stays with its declared severity, flagged pending re-rating. |
 
 Convergence arithmetic (in `criteria.md`) uses these measured numbers:
 

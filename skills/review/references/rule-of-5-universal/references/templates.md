@@ -1,89 +1,39 @@
 # Rule of 5 Output Templates
 
-Use these templates for each stage of the review and the final report.
+All stages report findings as this record:
+
+```
+[ID-NNN] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
+kind: [presence | false-statement | absence]
+evidence_level: [E0 | E1 | E2 | E3]
+Evidence: [E1 verbatim quote · E2 falsifier + result · E0 why still report]
+confidence: [0-1]
+reviewer_model: [model] independence: [context | model]
+```
+
+Evidence levels: E0 assertion, never blocks; E1 verbatim quote at location; E2 executable falsifier (fails at HEAD, passes after fix, committed); E3 two independent reviewers agree.
+
+Blocking by lens:
+
+| Lens | Code blocks with | Prose/plans block with |
+|---|---|---|
+| Correctness/Edge | E2 | E1+E3 |
+| Draft/shape | E1+E3 | E1+E3 |
 
 ## Stage 1: DRAFT
-```
-STAGE 1: DRAFT
-
-Assessment: [1-2 sentences on overall shape]
-
-Major Issues:
-[DRAFT-001] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
-Description: [What's wrong structurally]
-Recommendation: [How to fix]
-
-[DRAFT-002] ...
-
-Shape Quality: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 1: DRAFT` · Assessment: [1-2 sentences on overall shape] · Major Issues: finding records ([DRAFT-001] ...), fields: Description · Shape Quality: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 2: CORRECTNESS
-```
-STAGE 2: CORRECTNESS
-
-Issues Found:
-[CORR-001] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
-Description: [What's incorrect]
-Evidence: [Why this is wrong]
-Recommendation: [How to fix with specifics]
-
-[CORR-002] ...
-
-Correctness Quality: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 2: CORRECTNESS` · Issues Found: finding records ([CORR-001] ...), fields: Description, Evidence, Recommendation · Correctness Quality: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 3: CLARITY
-```
-STAGE 3: CLARITY
-
-Issues Found:
-[CLAR-001] [HIGH|MEDIUM|LOW] - [Location]
-Description: [What's unclear]
-Impact: [Why this matters]
-Recommendation: [How to improve clarity]
-
-[CLAR-002] ...
-
-Clarity Quality: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 3: CLARITY` · Issues Found: finding records ([CLAR-001] ...), fields: Description, Impact: [Why this matters] · Clarity Quality: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 4: EDGE CASES
-```
-STAGE 4: EDGE CASES
-
-Issues Found:
-[EDGE-001] [CRITICAL|HIGH|MEDIUM|LOW] - [Location]
-Description: [What edge case is unhandled]
-Scenario: [When this could happen]
-Impact: [What goes wrong]
-Recommendation: [How to handle it]
-
-[EDGE-002] ...
-
-Edge Case Coverage: [EXCELLENT|GOOD|FAIR|POOR]
-```
+`STAGE 4: EDGE CASES` · Issues Found: finding records ([EDGE-001] ...), fields: Description, Scenario: [When this could happen], Impact: [What goes wrong] · Edge Case Coverage: [EXCELLENT|GOOD|FAIR|POOR]
 
 ## Stage 5: EXCELLENCE
-```
-STAGE 5: EXCELLENCE
-
-Final Polish Issues:
-[EXCL-001] [HIGH|MEDIUM|LOW] - [Location]
-Description: [What could be better]
-Recommendation: [How to achieve excellence]
-
-[EXCL-002] ...
-
-Excellence Assessment:
-- Structure: [EXCELLENT|GOOD|FAIR|POOR]
-- Correctness: [EXCELLENT|GOOD|FAIR|POOR]
-- Clarity: [EXCELLENT|GOOD|FAIR|POOR]
-- Edge Cases: [EXCELLENT|GOOD|FAIR|POOR]
-- Overall: [EXCELLENT|GOOD|FAIR|POOR]
-
-Production Ready: [YES|NO|WITH_NOTES]
-```
+`STAGE 5: EXCELLENCE` · Final Polish Issues: finding records ([EXCL-001] ...), fields: Description, Recommendation · Excellence Assessment: Structure/Correctness/Clarity/Edge Cases/Overall: [EXCELLENT|GOOD|FAIR|POOR] · Production Ready: [YES|NO|WITH_NOTES]
 
 ## Final Report
 ```
@@ -110,17 +60,12 @@ GOOD: "[ID] [HIGH] §2 promises three contributions, body delivers two - add it 
 
 ## Top 3 Critical Findings
 
-1. [ID] [Description] - [Location]
+1. [ID] [Description] - [Location] (full finding record)
    Impact: [Why this matters]
    Fix: [What to do]
 
-2. [ID] [Description] - [Location]
-   Impact: [Why this matters]
-   Fix: [What to do]
-
-3. [ID] [Description] - [Location]
-   Impact: [Why this matters]
-   Fix: [What to do]
+2. ... (repeat finding record)
+3. ... (repeat finding record)
 
 ## Stage-by-Stage Quality
 

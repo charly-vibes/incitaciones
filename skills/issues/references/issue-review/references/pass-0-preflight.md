@@ -2,6 +2,11 @@
 
 Run before all content passes. Mechanical checks that don't require reading issue bodies.
 
+**Stop semantics:** Pass 0 halts ALL passes only when issues cannot be collected at
+all (tracker unreachable, empty/inaccessible set). Any per-ticket Pass-0 failure
+quarantines that ticket only — exclude it from the batch and flag it — never the
+whole review.
+
 **Check 1 — metadata.files coverage:**
 ```bash
 bd list --format json | python3 -c "
@@ -66,7 +71,9 @@ Fix: re-validate the ticket content against the current tree, then re-anchor:
 sha=$(git rev-parse HEAD)
 bd update <id> --metadata "{\"base_commit\": \"$sha\"}"
 ```
-Tickets missing `base_commit` entirely: flag as part of PRE-001 remediation.
+Tickets missing `base_commit` entirely: flag their own `[PRE-003] HIGH` finding —
+withholding it must score no better than the worst honest value (EGRP G5:
+non-disclosure scores >= worst honest value), the same severity as STALE-TOUCHED.
 
 **Check 4 — estimate coverage and session-size ceiling:**
 ```bash
@@ -76,7 +83,7 @@ TOKEN_BUDGET = 150_000   # one session's context budget (2x subagent median 77K)
 # Ceiling is token-primary: corpus p50 rates are 5,747 tok/min (afk/subagent) and
 # 1,605 tok/min (interactive), so 150K tokens = ~26 min afk, ~93 min interactive.
 for i in json.load(sys.stdin):
-    est = i.get('estimated_minutes')  # bd JSON key; the CLI flag is --estimate
+    est = i.get('estimated_minutes') or (i.get('metadata') or {}).get('estimate_minutes')
     if est is None or est == 0:
         print(i['id'], 'NO-ESTIMATE')
     elif est > 120:
@@ -84,9 +91,11 @@ for i in json.load(sys.stdin):
 "
 ```
 Plain `bd list` scans open issues; pass `--status all` for a full sweep.
-Flag `[PRE-005] MEDIUM` for NO-ESTIMATE: without an estimate nothing tells an agent
-whether the ticket fits one session's context budget (~150K tokens before compaction).
-Batch fix: `bd update <id> --estimate 90`.
+Flag `[PRE-005] HIGH` for NO-ESTIMATE (same severity as OVERSIZED): without an
+estimate nothing tells an agent whether the ticket fits one session's context
+budget (~150K tokens before compaction). Fix: derive the estimate from the
+complexity tag plus recorded actuals of similar closed tickets, or split the
+ticket — never a blanket number.
 Flag `[PRE-006] HIGH` for OVERSIZED: the ticket cannot be completed in one session;
 running it anyway forces mid-cycle compaction (losing red/green state) or an abandoned
 claim. Fix: split into children at creation — one `bd create` per cycle, each wired
@@ -108,3 +117,12 @@ Flag `[PRE-007] LOW` for each: a claimed ticket may belong to a dead session. Fi
 `bd reclaim` returns stale leases to ready; `bd close <id>` if the work actually landed.
 
 **Prefix:** PRE-001, PRE-002, etc.
+
+**Disclosure gaps and severities (example):**
+
+| Disclosure gap | Flag | Severity |
+|---|---|---|
+| Missing `metadata.files` | PRE-001 | MEDIUM |
+| Missing `base_commit` | PRE-003 | HIGH |
+| Missing estimate | PRE-005 | HIGH |
+| Oversized estimate | PRE-006 | HIGH |

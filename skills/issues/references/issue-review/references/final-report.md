@@ -9,15 +9,11 @@ Source: [Plan/spec/parent issue if known]
 
 ### Summary
 
-Total Issues Reviewed: [count]
+Issues Reviewed: [count]
 
-Issues Found by Severity:
-- CRITICAL: [count]
-- HIGH: [count]
-- MEDIUM: [count]
-- LOW: [count]
+Issues Found by Severity: CRITICAL [c] · HIGH [c] · MEDIUM [c] · LOW [c]
 
-Convergence: Pass [N]
+Passes run: 0-5 · Convergence iterations: [N]
 
 ### Tracer-Bullet Assessment
 
@@ -32,23 +28,20 @@ Convergence: Pass [N]
 
 ### Top 3 Most Critical Findings
 
-1. [ID] [Finding]
+1. [ID] [Finding] - [Location]
+   kind: [presence | false-statement | absence] · evidence_level: [E0|E1|E2|E3]
+   confidence: [0-1] · reviewer_model: [model] independence: [context|model]
    - Impact: [Why it blocks or degrades execution]
    - Fix: [Exact command or edit]
+2. ... (repeat record)
+3. ... (repeat record)
 
-2. [ID] [Finding]
-   - Impact: [Why it matters]
-   - Fix: [Exact command or edit]
-
-3. [ID] [Finding]
-   - Impact: [Why it matters]
-   - Fix: [Exact command or edit]
+Per-lens blocking evidence levels: see the review templates ("Blocking by Lens").
 
 ### Recommended Actions
 
-- Provide exact tracker commands where practical.
-- Collapse horizontal tickets into tracer bullets when possible.
-- Include file paths, tests, and plan/story references when missing.
+- Exact tracker commands where practical; collapse horizontal tickets into tracer bullets.
+- Include file paths, tests, plan/story references when missing.
 
 ### Verdict
 
@@ -58,8 +51,5 @@ Rationale: [1-2 sentences]
 
 ### Issue Quality Assessment
 
-- Clarity: [Excellent|Good|Fair|Poor]
-- Scope: [Excellent|Good|Fair|Poor]
-- Dependencies: [Excellent|Good|Fair|Poor]
-- Completeness: [Excellent|Good|Fair|Poor]
+Clarity/Scope/Dependencies/Completeness: [Excellent|Good|Fair|Poor] each
 ```

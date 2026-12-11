@@ -7,7 +7,7 @@ Review any intellectual artifact (code, plans, research, issues, specs, docs) us
 (Validation rule); unevidenced findings are never flagged.
 
 ## Core Philosophy
-"Breadth-first exploration, then editorial passes." Don't aim for perfection in early stages. Each stage builds on insights from previous stages.
+"Breadth-first exploration, then editorial passes." Don't aim for perfection in early stages; each stage builds on the last.
 
 ## Procedure
 1.  **Stage 1: DRAFT** - Evaluate overall shape and sound approach. Focus on architecture, organization, and scope.
@@ -22,7 +22,7 @@ Review any intellectual artifact (code, plans, research, issues, specs, docs) us
 - **Specificity:** Reference exact locations (file:line, section, paragraph).
 - **Actionability:** Suggest specific solutions, don't just identify problems.
 - **Validation:** Confirm issues exist; do not flag "potential" issues without evidence. If the `TYPESAFE_API_KEY` environment variable is set, apply `references/typesafe-verification.md` in place of self-reported validation. If it is not set (or the API fails), mark findings `UNVERIFIED`, print the banner defined there, and proceed with self-reported validation.
-- **Early Stop:** Stop if convergence criteria are met before Stage 5.
+- **No early stop:** all five stages always run; convergence only gates a 2nd iteration (max 2).
 
 ## References
 - **Templates:** Use `references/templates.md` for the exact output format of each stage and the final report.

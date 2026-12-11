@@ -15,10 +15,11 @@ metadata:
 
 # Tracer-Bullet Issue Review (Rule of 5)
 
-Review an issue set in five passes, with special attention to whether tickets are true tracer-bullet vertical slices.
+Review an issue set in six passes (0-5); are tickets true tracer-bullet vertical slices?
 
 **Scope boundary:** advisory — reports findings; never creates or edits tracker issues.
-**DO-NOT-PROCEED:** PASS 0 failures stop all passes.
+**DO-NOT-PROCEED:** only when issues cannot be collected at all (Pass 0).
+Per-ticket Pass-0 failures quarantine that ticket (exclude + flag), never the review.
 Remediation: fix per setup.md, rerun.
 
 ## Setup
@@ -27,37 +28,29 @@ Read `references/setup.md` for tracker-specific collection commands before revie
 
 ## Procedure
 
-1. Gather the issue set to review plus the source plan/spec/parent issue when available.
+1. Gather the issue set plus the source plan/spec/parent issue when available.
 2. For Beads trackers, run PASS 0 pre-flight checks first: `references/pass-0-preflight.md`
-3. Run the content passes in order:
-   - Pass 1: `references/pass-1-clarity.md`
-   - Pass 2: `references/pass-2-scope.md`
-   - Pass 3: `references/pass-3-dependencies.md`
-   - Pass 4: `references/pass-4-alignment.md`
-   - Pass 5: `references/pass-5-executability.md`
-4. After each pass starting with pass 2, evaluate convergence using `references/convergence.md`.
-5. If converged, stop.
-6. Produce the final report using `references/final-report.md`.
+3. Run passes 1-5 in order: `references/pass-1-clarity.md`, `pass-2-scope.md`, `pass-3-dependencies.md`, `pass-4-alignment.md`, `pass-5-executability.md` (same dir).
+4. After each pass from pass 2 on, evaluate convergence: `references/convergence.md`.
+5. All passes 0-5 always run; convergence never skips a pass — it only gates a 2nd iteration of the current pass (max 2). Pass 5 (executability) is never skipped for AFK tickets.
+6. Produce the final report: `references/final-report.md`.
 
 ## Review Lens
 
 Treat the best issue sets as:
-- thin vertical slices rather than layer tickets
-- independently verifiable or demoable
-- minimal but sufficient dependency graphs
-- explicit about lane (AFK/DESIGN/HITL/REVIEW) and complexity (S/M/L/XL) work
+- thin vertical slices: independently verifiable, minimal dependency graphs, never backend/schema/UI/refactor-only horizontal tickets
+- explicit about lane (AFK/DESIGN/HITL/REVIEW) and complexity (S/M/L/XL)
 - traceable back to stories, plans, or specs
-- self-describing: tickets that create or reshape source files carry the file-header criterion (see `file-headers`) — undocumented files force agents to re-derive intent
-- machine-verifiable value claims: quantified Must gate, runnable Meter, explicit anti-goals, and a `base_commit` anchor that reveals staleness
-- sized to one agent session: carries an `estimate` (bd JSON `estimated_minutes`, integer minutes) with a ceiling of one context budget — ~150K tokens before compaction, ≈ 26 min afk / ≈ 93 min interactive at measured p50 rates; oversized tickets are split into children, never scaled up mid-flight
+- self-describing: files tickets create carry the file-header criterion (`file-headers`)
+- machine-verifiable: quantified Must gate, runnable Meter, anti-goals, `base_commit` anchor
+- sized to one session: `estimate` (bd `estimated_minutes`) within one ~150K-token context budget (≈26 min afk / ≈93 min interactive); oversized tickets split, never scaled up
 
 ## Rules
 
 - Reference issue IDs precisely.
-- Verify issue content before flagging a problem.
-- Prioritize blockers over cosmetic cleanup.
+- Verify issue content before flagging.
+- Prioritize blockers over cosmetics.
 - Suggest exact tracker edits or commands when practical.
-- Call out horizontal decomposition explicitly: backend-only, schema-only, UI-only, or refactor-only tickets that should be folded into a tracer bullet.
 
 ---
 
@@ -79,9 +72,15 @@ Status: [CONVERGED | ITERATE | NEEDS_HUMAN]
 ```
 
 Criteria:
+- Convergence never skips remaining passes — all passes 0-5 always run; it only gates whether the current pass iterates (max 2 iterations).
 - `CONVERGED`: no new CRITICAL issues, <10% new issues vs previous pass, <20% false positives
 - `ITERATE`: continue
-- `NEEDS_HUMAN`: blocking judgment call required
+- `NEEDS_HUMAN`: escalate ONLY for these five; everything else becomes a ticket (tracked, do not interrupt):
+    1. **R2 actions** — irreversible real-world actions (deploy, delete/purge data, spend money, external communication).
+    2. **Core-spec change** — altering or removing a frozen acceptance-scenario core (needs a new signed revision).
+    3. **Conflicting sources** — authoritative inputs disagree and no precedence rule resolves it.
+    4. **E2/E3 disagreement** — the executable falsifier (E2) and independent reviewer agreement (E3) still disagree after re-check.
+    5. **Breaker** — EGRP G8 breaker tripped: main red > 24h, or an escape on a frozen scenario.
 
 ---
 
@@ -98,15 +97,11 @@ Source: [Plan/spec/parent issue if known]
 
 ### Summary
 
-Total Issues Reviewed: [count]
+Issues Reviewed: [count]
 
-Issues Found by Severity:
-- CRITICAL: [count]
-- HIGH: [count]
-- MEDIUM: [count]
-- LOW: [count]
+Issues Found by Severity: CRITICAL [c] · HIGH [c] · MEDIUM [c] · LOW [c]
 
-Convergence: Pass [N]
+Passes run: 0-5 · Convergence iterations: [N]
 
 ### Tracer-Bullet Assessment
 
@@ -121,23 +116,20 @@ Convergence: Pass [N]
 
 ### Top 3 Most Critical Findings
 
-1. [ID] [Finding]
+1. [ID] [Finding] - [Location]
+   kind: [presence | false-statement | absence] · evidence_level: [E0|E1|E2|E3]
+   confidence: [0-1] · reviewer_model: [model] independence: [context|model]
    - Impact: [Why it blocks or degrades execution]
    - Fix: [Exact command or edit]
+2. ... (repeat record)
+3. ... (repeat record)
 
-2. [ID] [Finding]
-   - Impact: [Why it matters]
-   - Fix: [Exact command or edit]
-
-3. [ID] [Finding]
-   - Impact: [Why it matters]
-   - Fix: [Exact command or edit]
+Per-lens blocking evidence levels: see the review templates ("Blocking by Lens").
 
 ### Recommended Actions
 
-- Provide exact tracker commands where practical.
-- Collapse horizontal tickets into tracer bullets when possible.
-- Include file paths, tests, and plan/story references when missing.
+- Exact tracker commands where practical; collapse horizontal tickets into tracer bullets.
+- Include file paths, tests, plan/story references when missing.
 
 ### Verdict
 
@@ -147,10 +139,7 @@ Rationale: [1-2 sentences]
 
 ### Issue Quality Assessment
 
-- Clarity: [Excellent|Good|Fair|Poor]
-- Scope: [Excellent|Good|Fair|Poor]
-- Dependencies: [Excellent|Good|Fair|Poor]
-- Completeness: [Excellent|Good|Fair|Poor]
+Clarity/Scope/Dependencies/Completeness: [Excellent|Good|Fair|Poor] each
 ```
 
 ---
@@ -160,6 +149,11 @@ Rationale: [1-2 sentences]
 # PASS 0: Pre-flight (Beads only)
 
 Run before all content passes. Mechanical checks that don't require reading issue bodies.
+
+**Stop semantics:** Pass 0 halts ALL passes only when issues cannot be collected at
+all (tracker unreachable, empty/inaccessible set). Any per-ticket Pass-0 failure
+quarantines that ticket only — exclude it from the batch and flag it — never the
+whole review.
 
 **Check 1 — metadata.files coverage:**
 ```bash
@@ -225,7 +219,9 @@ Fix: re-validate the ticket content against the current tree, then re-anchor:
 sha=$(git rev-parse HEAD)
 bd update <id> --metadata "{\"base_commit\": \"$sha\"}"
 ```
-Tickets missing `base_commit` entirely: flag as part of PRE-001 remediation.
+Tickets missing `base_commit` entirely: flag their own `[PRE-003] HIGH` finding —
+withholding it must score no better than the worst honest value (EGRP G5:
+non-disclosure scores >= worst honest value), the same severity as STALE-TOUCHED.
 
 **Check 4 — estimate coverage and session-size ceiling:**
 ```bash
@@ -235,7 +231,7 @@ TOKEN_BUDGET = 150_000   # one session's context budget (2x subagent median 77K)
 # Ceiling is token-primary: corpus p50 rates are 5,747 tok/min (afk/subagent) and
 # 1,605 tok/min (interactive), so 150K tokens = ~26 min afk, ~93 min interactive.
 for i in json.load(sys.stdin):
-    est = i.get('estimated_minutes')  # bd JSON key; the CLI flag is --estimate
+    est = i.get('estimated_minutes') or (i.get('metadata') or {}).get('estimate_minutes')
     if est is None or est == 0:
         print(i['id'], 'NO-ESTIMATE')
     elif est > 120:
@@ -243,9 +239,11 @@ for i in json.load(sys.stdin):
 "
 ```
 Plain `bd list` scans open issues; pass `--status all` for a full sweep.
-Flag `[PRE-005] MEDIUM` for NO-ESTIMATE: without an estimate nothing tells an agent
-whether the ticket fits one session's context budget (~150K tokens before compaction).
-Batch fix: `bd update <id> --estimate 90`.
+Flag `[PRE-005] HIGH` for NO-ESTIMATE (same severity as OVERSIZED): without an
+estimate nothing tells an agent whether the ticket fits one session's context
+budget (~150K tokens before compaction). Fix: derive the estimate from the
+complexity tag plus recorded actuals of similar closed tickets, or split the
+ticket — never a blanket number.
 Flag `[PRE-006] HIGH` for OVERSIZED: the ticket cannot be completed in one session;
 running it anyway forces mid-cycle compaction (losing red/green state) or an abandoned
 claim. Fix: split into children at creation — one `bd create` per cycle, each wired
@@ -267,6 +265,15 @@ Flag `[PRE-007] LOW` for each: a claimed ticket may belong to a dead session. Fi
 `bd reclaim` returns stale leases to ready; `bd close <id>` if the work actually landed.
 
 **Prefix:** PRE-001, PRE-002, etc.
+
+**Disclosure gaps and severities (example):**
+
+| Disclosure gap | Flag | Severity |
+|---|---|---|
+| Missing `metadata.files` | PRE-001 | MEDIUM |
+| Missing `base_commit` | PRE-003 | HIGH |
+| Missing estimate | PRE-005 | HIGH |
+| Oversized estimate | PRE-006 | HIGH |
 
 ---
 
