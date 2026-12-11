@@ -153,7 +153,8 @@ async def check_external_urls(
 ) -> None:
     """Fetch all external URLs concurrently with per-host rate limiting."""
     semaphore = asyncio.Semaphore(concurrency)
-    # Per-host lock + last-hit time for polite rate limiting
+    # WHY: per-host locks + last-hit stamps keep rate limiting polite per host
+    # WHY: instead of throttling unrelated hosts through one global gate.
     host_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
     host_last_hit: dict[str, float] = {}
     timeout = aiohttp.ClientTimeout(total=timeout_s)
@@ -184,8 +185,8 @@ async def _fetch_one(session: aiohttp.ClientSession, url: str,
         return url, cache[cache_key]
 
     host = urllib.parse.urlparse(url).netloc
-    # Host lock serializes requests per host (delay + fetch together).
-    # Semaphore only wraps the fetch so delays don't waste slots.
+    # WHY: the host lock spans delay + fetch so requests to one host serialize.
+    # WHY: the semaphore wraps only the fetch so waiting on a delay wastes no slot.
     async with host_locks[host]:
         await _respect_host_delay(host, host_last_hit)
         async with semaphore:

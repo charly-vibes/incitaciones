@@ -36,12 +36,14 @@ MD_INLINE = re.compile(
     r'(?<!\!)\[(?P<text>(?:[^\[\]]|\[[^\]]*\])*)\]\((?P<url><[^>]+>|[^\s\)]+)(?:\s+"[^"]*")?\)'
 )
 
-# Markdown image: ![alt](url) — separated so reports can flag images distinctly
+# WHY: image links ![alt](url) get a pattern of their own so reports can flag
+# them distinctly from ordinary inline links.
 MD_IMAGE = re.compile(
     r'!\[(?P<text>[^\]]*)\]\((?P<url><[^>]+>|[^\s\)]+)(?:\s+"[^"]*")?\)'
 )
 
-# Reference-style usage: [text][label] or [text][] — we resolve labels later
+# WHY: reference-style usage [text][label] cannot be resolved at match time —
+# the label may only be defined later in the document.
 MD_REF_USE = re.compile(r'(?<!\!)\[(?P<text>(?:[^\[\]]|\[[^\]]*\])*)\]\[(?P<label>[^\]]*)\]')
 
 # Reference-style definition: [label]: url "optional title"
@@ -50,13 +52,16 @@ MD_REF_DEF = re.compile(
     re.MULTILINE,
 )
 
-# Autolink: <https://...> or <user@host>
+# WHY: autolinks are matched only with an explicit scheme (https?|ftp|mailto) —
+# bare angle-bracket addresses like <user@host> stay unlinked.
 MD_AUTOLINK = re.compile(r'<(?P<url>(?:https?|ftp|mailto):[^>\s]+)>')
 
-# rST external link with text: `text <url>`_
+# WHY: rST embeds the target inside the text (`` `text <url>`_ ``), so the
+# WHY: pattern must capture both halves to report the real link text and URL.
 RST_LINK = re.compile(r'`(?P<text>[^`<]+)\s+<(?P<url>[^>]+)>`_')
 
-# rST target definition: .. _label: url
+# WHY: rST target definitions (``.. _label: url``) always sit on their own
+# line, hence the line-anchored MULTILINE match.
 RST_TARGET = re.compile(r'^\s*\.\.\s+_(?P<label>[^:]+):\s*(?P<url>\S+)\s*$', re.MULTILINE)
 
 # Bare URL — conservative, used as a fallback for plain text + code comments.

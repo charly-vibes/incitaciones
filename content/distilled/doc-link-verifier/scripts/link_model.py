@@ -54,17 +54,17 @@ def strip_angle_brackets(url: str) -> str:
 
 def clean_bare_url(url: str) -> str:
     """Strip trailing sentence punctuation that got pulled in by the regex."""
-    # First strip simple trailing punctuation
     while url and url[-1] in TRAILING_PUNCT:
         url = url[:-1]
-    # Then strip unbalanced trailing brackets/parens
     bracket_pairs = {')': '(', ']': '['}
     while url and url[-1] in bracket_pairs:
         opener = bracket_pairs[url[-1]]
         if url.count(opener) >= url.count(url[-1]):
             break  # balanced — keep it
         url = url[:-1]
-    # Strip any remaining trailing punctuation exposed by bracket removal
+    # WHY: an unbalanced bracket removed above can expose punctuation hidden
+    # WHY: before it (page.) -> page.), which the first pass could not reach,
+    # WHY: so trailing punctuation is re-trimmed once bracket tails are gone.
     while url and url[-1] in TRAILING_PUNCT:
         url = url[:-1]
     return url
