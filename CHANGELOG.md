@@ -25,6 +25,10 @@
 
 - The typesafe-verification pass now selects the verification question from the finding's declared `kind` (presence / false-statement / absence) instead of one generic question that misread kinds (measured: 8/9 findings wrongly routed to REVIEW_REQUIRED untyped → 5/9 typed), and Stage A quote matching normalises whitespace so hard-wrapped quotes are no longer flagged as fabricated. Rationale documented in the reference.
 
+### Changed - EGRP G3: severity audit — separate question, 20% sample, DEGRADED marking (incitaciones-cel.8)
+
+- TypeSafe verification now asks a separate severity question ("is it at least as severe as declared?") for every HIGH+ finding plus a deterministic-random 20% sample of MEDIUM/LOW findings; a confirmed downgrade becomes a META finding against the reviewer_model, and an unavailable API marks the run DEGRADED (treated as unverified by evidence gates) instead of silently skipping.
+
 ## [0.15.0] - 2026-11-24
 
 ### 2026-11-24

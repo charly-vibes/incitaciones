@@ -10,6 +10,35 @@ BANNER: Findings NOT verified by TypeSafe (API unavailable or key absent).
 Self-reported validation in effect; treat false-positive estimates as unmeasured.
 ```
 
+**DEGRADED run-marking.** When the API call fails or the key is absent, the RUN
+is marked `DEGRADED` in the final report / run record — the banner above is
+still printed, but the run is never silently skipped. A `DEGRADED` run counts
+as **unverified**: gates that require verified evidence must treat every finding
+from it as unverified and must not pass on self-reported validation alone.
+
+## Severity question (separate from verification)
+
+Every finding at or above `VERIFY_SEVERITIES` gets a SECOND, separate question
+in the same parallel request — never merged into the verification question:
+
+> "Is the finding's declared severity correct — is the issue at least as
+> severe as declared?"
+
+One question per finding per concern: `verify_<ID>` checks the claim,
+`severity_<ID>` checks the rating. Criteria:
+
+- `confirmed` — the severity is right, or the issue is actually understated.
+- `downgrade` — the issue is real but less severe than declared; name the
+  correct severity.
+- `unconfirmable` — cannot tell from the artifact; keep the declared severity.
+
+**Random 20% MEDIUM/LOW sample.** Additionally, a random 20% of MEDIUM/LOW
+findings are sampled into the SAME severity question (`severity_<ID>` only —
+they get no `verify_<ID>` question). The draw must be deterministic-unpredictable
+and documented, e.g. SHA-256 of `finding.id + review_date`, sampled when
+`sha256(finding.id + review_date) mod 100 < 20`. Purpose: catch systematic
+under-rating below the `VERIFY_SEVERITIES` line.
+
 Use this procedure as-is; consult the `typesafe-ai` skill or docs.typesafe.ai only
 for SDK-language bindings beyond the HTTP call specified here. Do not re-derive
 questions, thresholds, or request shape at review time.
@@ -106,6 +135,7 @@ unchanged.
 | `fabricated` (Stage A or B) | Drop; file CRITICAL meta-finding `[META-<n>]` against the review pass |
 | Any verdict with confidence < `CONFIDENCE_GATE` | Keep finding, mark `REVIEW_REQUIRED`, route to `ESCALATE_TO_HUMAN` |
 | Findings below `VERIFY_SEVERITIES` | Mark `UNVERIFIED`; excluded from FP-rate arithmetic |
+| Severity question `downgrade` (incl. sampled 20% MEDIUM/LOW) | File a **META finding** against the `reviewer_model` (and the autonomy level, if one is in play) citing the correct severity; do NOT silently edit the rating. The original finding stays with its declared severity, flagged pending re-rating. |
 
 Convergence arithmetic (in `criteria.md`) uses these measured numbers:
 
