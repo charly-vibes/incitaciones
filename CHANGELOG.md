@@ -1,3 +1,9 @@
+## [Unreleased]
+
+### Changed - EGRP G1: rule-of-5-universal has no early stop (incitaciones-cel.1)
+
+- All five stages always run; convergence decides only whether a stage gets a 2nd iteration (max 2) — the "Early Stop" rule that let reviewers skip whole lenses is gone. Convergence criteria now define the new-issue rate explicitly (`new_k / cumulative_{k-1}`), and small diffs (<~50 lines or complexity:s) may use a compact single-response pass that still covers every lens. Source prompt mirrored.
+
 ## [0.15.0] - 2026-11-24
 
 ### 2026-11-24

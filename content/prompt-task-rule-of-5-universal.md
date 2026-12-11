@@ -291,6 +291,10 @@ Status: [CONVERGED | NEEDS_ITERATION | ESCALATE_TO_HUMAN]
 - New issue rate < 10% vs previous stage AND
 - False positive rate < 20%
 
+New-issue rate = new issues found in stage k / cumulative issues found through stage k-1 (new_k / cumulative_{k-1}).
+
+**Compact pass:** small diffs (under ~50 changed lines or complexity:s) may run as a compact single-response pass covering all five lenses; it compresses the stages but never skips any lens.
+
 **CONTINUE** if:
 - New issues found that need addressing
 
@@ -299,13 +303,13 @@ Status: [CONVERGED | NEEDS_ITERATION | ESCALATE_TO_HUMAN]
 - Uncertain about severity or correctness OR
 - False positive rate > 30%
 
-**If converged before Stage 5:** Stop and report. Don't continue unnecessarily.
+**No early stop:** all five stages always run; convergence only gates a 2nd iteration (max 2) for any stage.
 
 ---
 
 ## Final Report
 
-After convergence or completing Stage 5:
+After completing Stage 5:
 
 ```
 # Rule of 5 Review - Final Report
@@ -369,8 +373,8 @@ Total Issues by Severity:
    - HIGH: Significantly impacts quality or usability
    - MEDIUM: Should be addressed but not blocking
    - LOW: Minor improvements
-6. **Check convergence** - Stop when new issues drop below threshold
-7. **Don't force 5 stages** - If converged earlier, report and stop
+6. **Check convergence** - Convergence decides whether a stage gets a 2nd iteration (max 2)
+7. **Run all 5 stages** - Convergence never stops the process early; it only gates a stage's 2nd iteration
 ````
 
 ---
@@ -597,7 +601,7 @@ Most work converges by Stage 3-4:
 - Complex systems: Converges Stage 4-5
 - If not converged by Stage 5: Human judgment needed
 
-**Convergence means:** Each stage finds fewer issues. When new issues drop below 10%, you're done.
+**Convergence means:** Each stage finds fewer issues. A rate below 10% gates a 2nd iteration, not the process: all five stages always run.
 
 ### False Positive Rate
 
