@@ -8,7 +8,7 @@ status: tested
 created: 2026-01-13
 updated: 2026-01-13
 version: 1.0.0
-related: [research-paper-rule-of-5-multi-agent-review.md, prompt-task-iterative-code-review.md, prompt-workflow-parallel-review.md]
+related: [research-paper-rule-of-5-multi-agent-review.md, prompt-task-iterative-code-review.md, prompt-workflow-parallel-review.md, research-finding-egrp-autonomy-protocol.md]
 source: steve-yegge-gastown-rule-of-five-formula
 ---
 

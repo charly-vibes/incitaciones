@@ -8,7 +8,7 @@ status: tested
 created: 2026-01-12
 updated: 2026-09-15
 version: 1.3.0
-related: [prompt-workflow-create-plan.md, prompt-task-plan-review.md, prompt-task-iterative-code-review.md, research-paper-rule-of-5-multi-agent-review.md, prompt-system-file-headers.md]
+related: [prompt-workflow-create-plan.md, prompt-task-plan-review.md, prompt-task-iterative-code-review.md, research-paper-rule-of-5-multi-agent-review.md, prompt-system-file-headers.md, research-finding-egrp-autonomy-protocol.md]
 source: adapted-from-fabbro-with-rule-of-5-principle
 ---
 

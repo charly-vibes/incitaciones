@@ -29,6 +29,10 @@
 
 - TypeSafe verification now asks a separate severity question ("is it at least as severe as declared?") for every HIGH+ finding plus a deterministic-random 20% sample of MEDIUM/LOW findings; a confirmed downgrade becomes a META finding against the reviewer_model, and an unavailable API marks the run DEGRADED (treated as unverified by evidence gates) instead of silently skipping.
 
+### Added - sanitised EGRP research write-up (incitaciones-cel.7)
+
+- New research finding `content/research-finding-egrp-autonomy-protocol.md`: the Evidence-Gated Review Protocol as a reusable mechanism-design write-up — method and limits of the 12-month/68-repo audit (anonymised aggregates only), the per-player failure-mode taxonomy, rules G0–G12, evidence levels E0–E3 and finding kinds, autonomy levels L0–L2, and the closed five-item escalation list. No private repo names, paths, or ticket ids; cross-linked from the rule-of-5-universal and issue-review prompts.
+
 ## [0.15.0] - 2026-11-24
 
 ### 2026-11-24
